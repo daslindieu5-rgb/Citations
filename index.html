@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citations d’amour</title>
+<style>
+  body { margin:0; min-height:100vh; background:linear-gradient(#20242b,#6f747c 55%,#15171a); color:#fff; font-family:Georgia,serif; text-align:center; }
+  main { max-width:560px; margin:auto; padding:40px 20px; }
+  h1 { font-weight:normal; font-size:32px; }
+  #citation { white-space:pre-line; font-size:21px; line-height:1.6; min-height:300px; display:flex; align-items:center; justify-content:center; }
+  button { font:inherit; font-size:18px; background:#fff; color:#20242b; border:0; border-radius:30px; padding:12px 24px; margin:6px; cursor:pointer; }
+  footer { margin-top:30px; font-style:italic; opacity:.8; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Citations d’amour 🖤</h1>
+  <p id="citation" aria-live="polite"></p>
+  <button onclick="changer(-1)">Précédente</button>
+  <button onclick="changer(1)">Suivante</button>
+  <p id="numero"></p>
+  <footer>Daslin20_officiel</footer>
+</main>
+<script>
+const citations = [
+  "Trois choses à savoir sur mon cœur :\n- Il t’appartient.\n- Il est condamné à t’aimer.\n- Il ne supporte personne d’autre à part toi. 🌹",
+  "Je prie pour que tu ne changes jamais. Tu es une bonne personne. Malgré la distance qui nous sépare, malgré la barrière, je ne cesserai jamais de t'aimer. Et le jour où nous nous rencontrerons, j'aimerais que chaque seconde passée à tes côtés devienne une éternité.\nTu me manques tellement que parfois je perds le sommeil. 🖤",
+  "Malgré que tu ne souries pas, tu ne parles pas beaucoup, tu es toujours sévère... Mais au fond de toi, tu es une personne exceptionnelle, une personne qui a de la bonté, tu veux protéger ce qui t'est cher.\nTu sais, je veux rester à tes côtés, combattre tout ce qui s'oppose à notre relation.\nJe veux être là dans les bons comme dans les mauvais moments.",
+  "Aujourd’hui, je suis fière de dire que j’ai rencontré la meilleure personne qui ne pouvait exister... ❤️",
+  "J’espère qu’un jour tu comprendras que, malgré les erreurs que je fais, je suis la personne la plus sincère avec toi, je te laisse la totalité de mes pensées sans aucune gêne. Sache que je t’aime plus que tout au monde... 🥺❤️",
+  "Je préfère passer ma vie avec toi plutôt que d’affronter l’éternité seule.\n\nTu me calmes quand j’ai besoin de paix et tu remplis mon âme d’énergie quand j’ai besoin de force !\nJe t’aime, tu es la meilleure au monde !\nChaque jour à tes côtés est un jour où je tombe encore plus amoureux (se) de ton sourire.\n\nJe t’aime mon amour... 🌹",
+  "Je sais que je suis un peu en retard pour être ton premier amour, alors laisse-moi être ton dernier. 🥺🖤",
+  "Quelqu’un m’a dit un jour : « N’aie jamais peur de perdre une personne. »\n\nMais moi, j’ai peur de te perdre, toi... ❤️‍🩹\nMalgré toutes nos disputes, même celles qui n’ont aucune importance... malgré tout ce que les gens peuvent dire sur toi... j’ai toujours cette peur au fond de moi. Parce que tu comptes énormément pour moi. 🥺",
+  "Je ne sais pas quoi te dire...\nJe ne sais pas quoi faire...\nJe ne sais pas quoi t’offrir pour que tu me pardonnes. 🥺❤️\n\nJe voudrais simplement retrouver ton sourire et réparer ce que j’ai brisé.",
+  "Je ne te promets pas une histoire parfaite...\nJe te promets seulement de faire de mon mieux pour ne jamais abandonner la nôtre. ❤️",
+  "Je suis là, assis devant une petite lettre posée sur la table, avec deux verres de champagne, une bougie allumée et un magnifique bouquet de tes fleurs préférées. 🌸\n\nJ’admire tes photos, un sourire aux lèvres, en attendant ton retour. Tu sais, je ne cesse de penser à toi. Je suis là, debout près de la porte, prêt à t’accueillir, prêt à te serrer dans mes bras. Aujourd’hui, les étoiles illuminent le ciel... Et toi, je veux que tu illumines ma vie.\n\nTu me manques terriblement...\n\nJe suis là, les bras grands ouverts, avec un cœur qui n’attend que toi. 🥹",
+  "Un jour, je mourrai peut-être sans te dire au revoir, mais jamais sans te remercier, parce que tu m’as offert l’une des plus belles histoires d’amour qui existent...\n\nJe t’aime. 🌹❤️",
+  "J'ai envie de te le dire une dernière fois.\n\nMais une dernière fois ne suffira pas, J'avais peur de te dire qu'en silence, je souffre, j'ai juste envie de te dire que je t'aime, te dire que j'ai besoin de toi. ❤️",
+  "Peu importe ton apparence, peu importe comment les gens te traitent, sache que tu as toujours été tout ce que je voulais.\n\nJe t’aime. 🌹",
+  "Tous les soirs je m'endors en pensant à toi, et tous les matins je me réveille en pensant encore à toi. Tu comptes beaucoup pour moi.. 🥺🌹",
+  "Tu sais que je t'aime, et tu sais combien de fois mes larmes ont coulé chaque fois que tu m'as rejeté. Malgré tout ce que je fais pour te prouver la sincérité de mes sentiments, je continue de t'aimer. J'ai besoin de toi, mais je ne veux pas que tu joues avec mes sentiments. Je te demande simplement d'être sincère avec moi, car mon cœur ne mérite pas d'être blessé davantage. 🥀❤️",
+  "Le monde est rempli de règles. Des distances qu’on ne peut pas franchir, des silences qu’on ne peut pas briser.\nOn nous apprend qu’aimer, c’est être là. Être présent. Être physiquement aux côtés de l’autre.\n\nMais......",
+  "Bisous, câlins » ce n'est pas l'amour...\n« Faire des promesses » ce n'est pas l'amour...\n« Parler H24 » ce n'est pas l'amour...\n« S'adorer et s'aimer » ce n'est pas l'amour...\n« Lui dire : Je t'aime » ce n'est pas l'amour...\n\nQu'est-ce que l'amour?",
+  "J'ai réparé des cœurs que je n'avais même pas brisés. En retour, ils ont brisé le mien. 😔🥀"
+];
+let n = 0;
+function changer(pas) {
+  n = (n + pas + citations.length) % citations.length;
+  document.getElementById("citation").textContent = citations[n];
+  document.getElementById("numero").textContent = (n + 1) + " / " + citations.length;
+}
+changer(0);
+</script>
+</body>
+</html>
