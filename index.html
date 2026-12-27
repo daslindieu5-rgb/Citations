@@ -4,6 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Les mots qui guérissent — DASLIN</title>
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://daslindieu5-rgb.github.io/Citations/">
+  <meta property="og:title" content="Les mots qui guérissent">
+  <meta property="og:description" content="Des poèmes d’amour et le roman « Un amour perdu », par Daslin Dieudonné.">
+  <meta property="og:image" content="https://daslindieu5-rgb.github.io/Citations/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,400;1,600&display=swap" rel="stylesheet">
@@ -429,7 +437,22 @@
       .reseaux { align-self: flex-end; margin-top: 0; }
       .actions-principales .btn, .partage-bar .btn { flex: 1 1 44%; }
     }
-  </style>
+    .pilule{display:inline-block;font:inherit;color:#ff8fa3;background:none;border:1px solid #ff8fa3;border-radius:999px;padding:10px 20px;margin:4px;cursor:pointer}
+  .actions{display:flex;gap:22px}
+  .ico{background:none;border:0;color:#edf1fa;font-size:1.25rem;cursor:pointer;padding:6px 0}
+  .ico.aime,.ico.aime i{color:#ff4d6d}
+  #encouragements-liste{margin:10px 0;text-align:left}
+  .comm{display:flex;gap:10px;padding:8px 0;white-space:pre-line}
+  .comm>span{flex:none;width:32px;height:32px;border-radius:50%;background:#3b4a70;display:grid;place-items:center}
+  #accueil{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;color:#fff;background-size:cover;background-position:center}
+  #accueil[hidden]{display:none}
+  #accueil h2{font:italic 400 2.6rem Georgia,serif;margin:0}
+  #accueil div{font:1.2rem/1.6 Georgia,serif;max-width:24rem}
+  .titre-pour-toi{font:italic 400 1.6rem Georgia,serif;text-align:center;margin:0 0 12px}
+  .video-cadre{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;border-radius:14px;overflow:hidden;background:#000}
+  .video-cadre iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .actions-video{display:flex;gap:10px;justify-content:center;margin-top:12px}
+</style>
 </head>
 <body>
 
@@ -446,11 +469,12 @@
       <a href="https://www.instagram.com/Daslin20_officiel" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
         <i class="fa-brands fa-instagram"></i>
       </a>
-      <a href="https://www.youtube.com/@Daslin20_officiel" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+      <a href="https://youtube.com/@au-dela-des-mots" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
         <i class="fa-brands fa-youtube"></i>
       </a>
     </nav>
   </header>
+  <p style="text-align:center;margin:12px 0"><a href="roman.html" style="display:inline-block;color:#ff8fa3;border:1px solid #ff8fa3;border-radius:999px;padding:10px 20px;text-decoration:none">Lire mon roman : Un amour perdu</a> <button type="button" id="btn-partager" class="pilule" aria-label="Partager le site"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Partager le site</button></p>
 
   <main>
     <div class="top-tools">
@@ -500,24 +524,27 @@
       </div>
     </section>
 
-    <section class="encouragement-box" id="firebase-zone" aria-label="Encouragements et j'aime">
-      <p>Ce texte vous a touché ? Laissez un mot d'encouragement pour <strong>Daslin20_officiel</strong>.</p>
-      <div class="encouragement-row">
-        <button class="btn btn-fav" id="btn-firebase-like" type="button">
-          <i class="fa-solid fa-heart"></i> J'aime (<span id="firebase-like-count">0</span>)
-        </button>
-        <a class="btn btn-fb" href="https://www.facebook.com/share/1AK5RFvZyx/" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-facebook-f"></i> Commenter sur Facebook
-        </a>
+    <section id="pour-toi" class="encouragement-box" aria-label="Pour toi">
+      <h2 class="titre-pour-toi">Pour toi</h2>
+      <div class="video-cadre"><iframe id="video-courante" src="" title="Vidéo" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+      <div class="actions-video">
+        <button class="btn btn-nav" id="video-prec" type="button">Précédent</button>
+        <button class="btn btn-nav" id="video-suiv" type="button">Suivant</button>
       </div>
-
-      <form id="encouragement-form">
-        <input id="enc-auteur" type="text" maxlength="40" placeholder="Votre prénom ou pseudo (optionnel)">
-        <textarea id="enc-message" rows="2" maxlength="350" required placeholder="Écrivez un mot d'encouragement..."></textarea>
-        <button class="btn btn-nav" type="submit">Envoyer l'encouragement</button>
-      </form>
-
-      <div id="encouragements-liste"></div>
+    </section>
+    <section class="encouragement-box" id="firebase-zone" aria-label="J'aime et commentaires">
+      <div class="actions">
+        <button class="ico" id="btn-firebase-like" type="button" aria-label="J'aime"><i class="fa-solid fa-heart"></i> <span id="firebase-like-count">0</span></button>
+        <button class="ico" id="btn-comm" type="button" aria-label="Commentaires" aria-expanded="false"><i class="fa-regular fa-comment"></i> <span id="nb-comm">0</span></button>
+      </div>
+      <div id="zone-comm" hidden>
+        <div id="encouragements-liste"></div>
+        <form id="encouragement-form">
+          <input id="enc-auteur" type="text" maxlength="40" placeholder="Votre nom (facultatif)">
+          <textarea id="enc-message" rows="1" maxlength="350" required placeholder="Ajouter un commentaire…"></textarea>
+          <button class="btn btn-nav" type="submit">Publier</button>
+        </form>
+      </div>
     </section>
 
     <p class="shortcut-hint">Astuce clavier : <strong>&larr;</strong> / <strong>&rarr;</strong> pour naviguer, <strong>C</strong> pour copier.</p>
@@ -565,8 +592,7 @@
         "Je prie pour que tu ne changes jamais. Tu es une bonne personne. Malgré la distance qui nous sépare, malgré la barrière, je ne cesserai jamais de t'aimer. Et le jour où nous nous rencontrerons, j'aimerais que chaque seconde passée à tes côtés devienne une éternité. Tu me manques tellement que parfois je perds le sommeil.",
         "Un jour, je mourrai peut-être sans te dire au revoir, mais jamais sans te remercier, parce que tu m'as offert l'une des plus belles histoires d'amour qui existent... Je t'aime.",
         "Je suis là, assis devant une petite lettre posée sur la table, avec deux verres de champagne, une bougie allumée et un magnifique bouquet de tes fleurs préférées. J'admire tes photos, un sourire aux lèvres, en attendant ton retour.\n\nTu sais, je ne cesse de penser à toi. Je suis là, debout près de la porte, prêt à t'accueillir, prêt à te serrer dans mes bras.\n\nAujourd'hui, les étoiles illuminent le ciel... Et toi, je veux que tu illumines ma vie. Tu me manques terriblement... Je suis là, les bras grands ouverts, avec un cœur qui n'attend que toi.",
-        "J'ai envie de te le dire une dernière fois. Mais une dernière fois ne suffira pas, j'avais peur de te dire qu'en silence, je souffre, j'ai juste envie de te dire que je t'aime, te dire que j'ai besoin de toi.",
-        "Je veux juste que tu saches que je suis désolé pour la façon dont j'agis parfois, désolé si je t'ai blessé, si je t'ai déçu,\nsi je t'ai fait du mal, désolé si je ne suis pas la personne que tu voulais que je sois, mais s'il te plaît, souviens-toi que je t'aime."
+        "J'ai envie de te le dire une dernière fois. Mais une dernière fois ne suffira pas, j'avais peur de te dire qu'en silence, je souffre, j'ai juste envie de te dire que je t'aime, te dire que j'ai besoin de toi."
       ],
       "Réflexions": [
         "Le monde est rempli de règles. Des distances qu'on ne peut pas franchir, des silences qu'on ne peut pas briser. On nous apprend qu'aimer, c'est être là. Être présent. Être physiquement aux côtés de l'autre. Mais...",
@@ -628,6 +654,9 @@
         "J'attends ce moment où nous serons dans la même pièce et où je t'embrasserai pour te souhaiter bonne nuit.",
         "Si un jour tu ne prends plus de mes nouvelles, je veux que tu prennes soin de toi, et que tu réalises tout ce dont tu me parlais, même si ce n'est pas avec moi. Tout ce que je veux, c'est te voir heureux(se).",
         "Chaque soir avant de m'endormir,\nje regarde tes photos,\nje regarde comme tu es belle.\nJe veux te voir devant moi,\ntu me manques."
+      ],
+      "Pardon": [
+        "Je veux juste que tu saches que je suis désolé pour la façon dont j'agis parfois, désolé si je t'ai blessé, si je t'ai déçu,\nsi je t'ai fait du mal, désolé si je ne suis pas la personne que tu voulais que je sois, mais s'il te plaît, souviens-toi que je t'aime."
       ]
     };
 
@@ -654,7 +683,8 @@
       "Résilience": { photo: PHOTOS.fleur, accent: "#f97316" },
       "Solitude": { photo: PHOTOS.capuche, accent: "#06b6d4" },
       "Favoris": { photo: PHOTOS.rose, accent: "#e11d48" },
-      "Absence": { photo: PHOTOS.ours, accent: "#94a3b8" }
+      "Absence": { photo: PHOTOS.ours, accent: "#94a3b8" },
+      "Pardon": { photo: PHOTOS.papillon, accent: "#f0abfc" }
     };
 
     const allQuotes = Object.entries(citations).flatMap(([cat, list]) => list.map(text => ({ cat, text })));
@@ -978,38 +1008,91 @@
       const citation = (citationEl?.textContent || "").slice(0, 160);
       if (!message) return;
 
-      await addDoc(collection(db, "encouragements"), {
+      try { await addDoc(collection(db, "encouragements"), {
         auteur,
         message,
         citation,
         createdAt: serverTimestamp()
-      });
+      }); } catch { afficherToast("Envoi impossible. Réessayez."); return; }
       document.getElementById("enc-message").value = "";
-      if (typeof afficherToast === "function") afficherToast("Encouragement envoyé !");
+      if (typeof afficherToast === "function") afficherToast("Commentaire publié !");
     });
 
-    const q = query(collection(db, "encouragements"), orderBy("createdAt", "desc"), limit(15));
-    onSnapshot(q, (snapshot) => {
-      listeEl.innerHTML = "";
-      snapshot.forEach((d) => {
-        const data = d.data();
-        const card = document.createElement("div");
-        card.style.cssText = "padding:0.65rem 0.85rem; border-radius:10px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); font-size:0.86rem;";
-        const strong = document.createElement("strong");
-        strong.textContent = data.auteur || "Anonyme";
-        const p = document.createElement("p");
-        p.style.cssText = "margin-top:0.2rem; color:#e2e8f0; white-space:pre-line;";
-        p.textContent = data.message || "";
-        card.append(strong, p);
-        listeEl.appendChild(card);
-      });
+    let tous = [];
+    function afficherComms() {
+      const c = (citationEl?.textContent || "").slice(0, 160);
+      const liste = tous.filter(d => d.citation === c);
+      document.getElementById("nb-comm").textContent = liste.length;
+      likeBtn.classList.toggle("aime", !!localStorage.getItem(`fb_liked_${getCitationKey()}`));
+      listeEl.replaceChildren(...liste.map(d => {
+        const ligne = document.createElement("div"), rond = document.createElement("span"),
+              texte = document.createElement("div"), nom = document.createElement("strong");
+        ligne.className = "comm";
+        rond.textContent = (d.auteur || "A").charAt(0).toUpperCase();
+        nom.textContent = (d.auteur || "Anonyme") + " ";
+        texte.append(nom, d.message || "");
+        ligne.append(rond, texte);
+        return ligne;
+      }));
+      if (!liste.length) listeEl.textContent = "Soyez le premier à commenter.";
+    }
+    onSnapshot(query(collection(db, "encouragements"), orderBy("createdAt", "desc"), limit(300)), snap => {
+      tous = snap.docs.map(d => d.data());
+      afficherComms();
     });
+    document.getElementById("btn-comm").addEventListener("click", e => {
+      const zone = document.getElementById("zone-comm");
+      zone.hidden = !zone.hidden;
+      e.currentTarget.setAttribute("aria-expanded", String(!zone.hidden));
+    });
+    likeBtn.addEventListener("click", () => setTimeout(afficherComms, 600));
 
     if (citationEl) {
-      const obs = new MutationObserver(() => ecouterLikes());
+      const obs = new MutationObserver(() => { ecouterLikes(); afficherComms(); });
       obs.observe(citationEl, { childList: true, characterData: true, subtree: true });
     }
     ecouterLikes();
   </script>
+<div id="accueil" role="dialog" aria-label="Bienvenue" hidden>
+  <h2>Bienvenue</h2>
+  <div>Des mots pour les cœurs qui aiment et qui souffrent.</div>
+  <button type="button" class="pilule" style="color:#fff;border-color:#fff">Entrer</button>
+</div>
+<script>
+  const accueil = document.getElementById("accueil");
+  let vu = false;
+  try { vu = sessionStorage.getItem("bienvenue"); } catch {}
+  if (!vu) {
+    accueil.style.backgroundImage = "linear-gradient(#0008,#000b), " + PHOTOS.champ;
+    accueil.hidden = false;
+  }
+  accueil.querySelector("button").onclick = () => {
+    accueil.hidden = true;
+    try { sessionStorage.setItem("bienvenue", "1"); } catch {}
+  };
+  document.getElementById("btn-partager").onclick = async () => {
+    const lien = "https://daslindieu5-rgb.github.io/Citations/";
+    try {
+      if (navigator.share) await navigator.share({ title: "Les mots qui guérissent", url: lien });
+      else { await navigator.clipboard.writeText(lien); afficherToast("Lien copié !"); }
+    } catch {}
+  };
+</script>
+<script>
+  (function(){
+    const videos=["kW7BbzPgUhQ","I3w4x_OjBpo","Lg5buM5Fpm4"];
+    let i=0, timer=null;
+    const cadre=document.getElementById("video-courante");
+    function jouer(n){
+      i=(n+videos.length)%videos.length;
+      cadre.src="https://www.youtube.com/embed/"+videos[i]+"?autoplay=1&mute=1&playsinline=1&rel=0";
+      clearInterval(timer);
+      timer=setInterval(()=>jouer(i+1),10000);
+    }
+    document.getElementById("video-prec").onclick=()=>jouer(i-1);
+    document.getElementById("video-suiv").onclick=()=>jouer(i+1);
+    jouer(0);
+  })();
+</script>
 </body>
 </html>
