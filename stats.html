@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi — Les mots qui guérissent</title>
+<style>
+  :root{--fond:#101a30;--carte:#18243f;--trait:#2c3a5c;--texte:#edf1fa;--doux:#9daac6;--rose:#ff8fa3}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,sans-serif;padding:20px 14px}
+  main{max-width:760px;margin:auto}
+  h1,q{font-family:Georgia,serif;font-weight:400}
+  h2{font-size:1.05rem;margin:28px 0 10px}
+  a{color:var(--rose)}
+  select,button{font:inherit;background:var(--carte);color:var(--texte);border:1px solid var(--trait);border-radius:8px;padding:8px 12px}
+  .outils{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--trait);border:1px solid var(--trait);margin-top:18px}
+  .chiffres div{background:var(--carte);padding:14px}
+  .chiffres b{display:block;font:2rem Georgia,serif}
+  .chiffres span,small{color:var(--doux)}
+  #graphe{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--trait)}
+  #graphe i{flex:1;background:var(--rose);min-height:0}
+  table{width:100%;border-collapse:collapse}
+  td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--trait);vertical-align:top}
+  td:last-child,th:last-child{text-align:right;white-space:nowrap}
+  li{list-style:none;padding:9px 0;border-bottom:1px solid var(--trait);white-space:pre-line}
+  ul{padding:0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Les mots qui guérissent : suivi</h1>
+  <p><a href="index.html">Retour au site</a></p>
+  <div class="outils">
+    <label>Messages des <select id="periode">
+      <option value="7">7 derniers jours</option>
+      <option value="30" selected>30 derniers jours</option>
+      <option value="90">90 derniers jours</option>
+    </select></label>
+    <button id="actualiser">Actualiser</button>
+  </div>
+  <p id="etat" role="status">Chargement…</p>
+
+  <section class="chiffres">
+    <div><b id="likes">–</b><span>J'aime, depuis le début</span></div>
+    <div><b id="nb">–</b><span>Messages sur la période</span></div>
+    <div><b id="croissance">–</b><span>Par rapport à la période d'avant</span></div>
+  </section>
+
+  <h2>Messages par jour</h2>
+  <div id="graphe"></div>
+  <small id="bornes"></small>
+
+  <h2>Les textes les plus aimés</h2>
+  <table><thead><tr><th>Texte</th><th>J'aime</th></tr></thead><tbody id="top"></tbody></table>
+
+  <h2>Messages reçus sur la période</h2>
+  <ul id="messages"></ul>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const db = getFirestore(initializeApp({
+  apiKey: "AIzaSyDjitSjtAhOtVwPocgVOYeZnT-EztRjTFU",
+  authDomain: "daslin-citations.firebaseapp.com",
+  projectId: "daslin-citations",
+  appId: "1:279946650280:web:f6075e489665667320d89d"
+}));
+
+const $ = id => document.getElementById(id);
+const JOUR = 86400000;
+let likes = [], messages = [], textes = {};
+
+// Même calcul que sur le site, pour retrouver le texte de chaque J'aime
+function cle(texte) {
+  let h = 0;
+  for (let i = 0; i < texte.length; i++) { h = ((h << 5) - h) + texte.charCodeAt(i); h |= 0; }
+  return "q_" + Math.abs(h);
+}
+
+// Lit les citations dans index.html, donc les nouveaux textes sont pris en compte
+async function lireTextes() {
+  const page = await (await fetch("index.html")).text();
+  const debut = page.indexOf("const citations");
+  let fin = page.indexOf("const PHOTOS", debut);
+  if (fin < 0) fin = page.indexOf("const ambiances", debut);
+  const citations = new Function(page.slice(debut, fin) + "; return citations;")();
+  Object.values(citations).flat().forEach(t => textes[cle(`« ${t} »`)] = t);
+}
+
+function ligne(parent, balise, contenus) {
+  const el = document.createElement(balise);
+  contenus.forEach(c => {
+    const td = document.createElement(balise === "tr" ? "td" : "div");
+    td.textContent = c;
+    el.append(td);
+  });
+  parent.append(el);
+}
+
+function afficher() {
+  const n = Number($("periode").value);
+  const aujourdhui = new Date(); aujourdhui.setHours(0, 0, 0, 0);
+  const debut = new Date(aujourdhui); debut.setDate(debut.getDate() - n + 1);
+  const avant = new Date(debut); avant.setDate(avant.getDate() - n);
+  const periode = messages.filter(m => m.date >= debut);
+  const precedents = messages.filter(m => m.date >= avant && m.date < debut).length;
+
+  $("likes").textContent = likes.reduce((s, l) => s + l.count, 0);
+  $("nb").textContent = periode.length;
+  const ecart = precedents ? Math.round((periode.length - precedents) / precedents * 100) : null;
+  $("croissance").textContent = ecart === null ? "–" : (ecart > 0 ? "+" : "") + ecart + " %";
+
+  const parJour = Array(n).fill(0);
+  periode.forEach(m => {
+    const i = Math.round((new Date(m.date).setHours(0, 0, 0, 0) - debut) / JOUR);
+    if (i >= 0 && i < n) parJour[i]++;
+  });
+  const max = Math.max(1, ...parJour);
+  $("graphe").replaceChildren(...parJour.map((v, i) => {
+    const barre = document.createElement("i");
+    const d = new Date(debut); d.setDate(d.getDate() + i);
+    barre.style.height = v / max * 100 + "%";
+    barre.title = d.toLocaleDateString("fr-FR") + " : " + v + " message(s)";
+    return barre;
+  }));
+  $("bornes").textContent = "Du " + debut.toLocaleDateString("fr-FR") + " à aujourd'hui. Touchez ou survolez une barre pour voir le jour.";
+
+  $("top").replaceChildren();
+  [...likes].sort((a, b) => b.count - a.count).slice(0, 10).forEach(l =>
+    ligne($("top"), "tr", [textes[l.id] || "Texte modifié ou supprimé", l.count]));
+  if (!likes.length) ligne($("top"), "tr", ["Aucun J'aime pour le moment.", ""]);
+
+  $("messages").replaceChildren();
+  periode.forEach(m => ligne($("messages"), "li",
+    [m.auteur + ", le " + m.date.toLocaleDateString("fr-FR"), m.message]));
+  if (!periode.length) ligne($("messages"), "li", ["Aucun message sur cette période."]);
+}
+
+async function charger() {
+  $("etat").textContent = "Chargement…";
+  try {
+    const [l, m] = await Promise.all([getDocs(collection(db, "likes")), getDocs(collection(db, "encouragements")), lireTextes()]);
+    likes = l.docs.map(d => ({ id: d.id, count: d.data().count || 0 }));
+    messages = m.docs.map(d => {
+      const x = d.data();
+      return { auteur: x.auteur || "Anonyme", message: x.message || "", date: x.createdAt?.toDate() || new Date() };
+    }).sort((a, b) => b.date - a.date);
+    $("etat").textContent = "";
+    afficher();
+  } catch (e) {
+    $("etat").textContent = "Impossible de lire les données. Vérifiez votre connexion, puis cliquez sur Actualiser. (" + e.message + ")";
+  }
+}
+
+$("periode").onchange = afficher;
+$("actualiser").onclick = charger;
+charger();
+</script>
+</body>
+</html>
