@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f172a">
+<title>Statistiques — Les mots qui guérissent</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{--fond:#0f172a;--carte:rgba(30,41,59,.72);--trait:rgba(255,255,255,.1);--texte:#f8fafc;--doux:#94a3b8;--rose:#e11d48;--rose-clair:#fda4af;--vert:#86efac;--rouge:#fca5a5;--r:16px}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#0b1120}
+  body{background:radial-gradient(circle at top right,#1e293b 0%,#0f172a 45%,#0b1120 100%) no-repeat;color:var(--texte);font:15px/1.55 Inter,system-ui,sans-serif;min-height:100vh;padding:24px 16px 48px;-webkit-font-smoothing:antialiased}
+  main{max-width:860px;margin:auto;display:flex;flex-direction:column;gap:18px}
+  h1{font:600 clamp(1.4rem,3vw,1.9rem) 'Playfair Display',Georgia,serif}
+  h2{font-size:1rem;font-weight:600;margin-bottom:12px}
+  a{color:var(--rose-clair);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .entete{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+  .compte{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--doux)}
+  .compte img{width:30px;height:30px;border-radius:50%}
+  .btn{font:inherit;font-size:.875rem;font-weight:500;background:rgba(255,255,255,.08);color:var(--texte);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 14px;cursor:pointer;transition:.2s}
+  .btn:hover{background:rgba(255,255,255,.16)}
+  .btn:disabled{opacity:.5;cursor:wait}
+  .btn-rose{background:var(--rose);border-color:var(--rose);color:#fff}
+  .btn-rose:hover{background:#be123c}
+  .btn-suppr{background:none;border:1px solid rgba(252,165,165,.35);color:var(--rouge);padding:4px 10px;font-size:.78rem;border-radius:8px}
+  .btn-suppr:hover{background:rgba(239,68,68,.15)}
+  select,input[type=search]{font:inherit;font-size:.875rem;background:rgba(255,255,255,.06);color:var(--texte);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:8px 12px}
+  select option{background:#1e293b}
+  :focus-visible{outline:2px solid var(--rose-clair);outline-offset:2px}
+  .carte{background:var(--carte);border:1px solid var(--trait);border-radius:var(--r);padding:20px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .outils{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .chiffres .carte{padding:16px}
+  .chiffres b{display:block;font:600 2rem 'Playfair Display',Georgia,serif;line-height:1.2}
+  .chiffres span{color:var(--doux);font-size:.82rem}
+  .hausse{color:var(--vert)}.baisse{color:var(--rouge)}
+  #graphe{display:flex;align-items:flex-end;gap:3px;height:160px;border-bottom:1px solid var(--trait);padding-top:8px}
+  #graphe i{flex:1;background:linear-gradient(180deg,#fb7185,var(--rose));border-radius:4px 4px 0 0;min-height:2px;opacity:.9;transition:opacity .15s;position:relative}
+  #graphe i.vide{background:rgba(255,255,255,.08)}
+  #graphe i:hover{opacity:1;outline:1px solid #fff}
+  .bornes{display:flex;justify-content:space-between;color:var(--doux);font-size:.78rem;margin-top:6px}
+  #info-barre{min-height:1.3em;color:var(--rose-clair);font-size:.85rem;margin-top:6px}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  td,th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--trait);vertical-align:top}
+  th{color:var(--doux);font-weight:500;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+  td:first-child{width:28px;color:var(--doux)}
+  td:last-child,th:last-child{text-align:right;white-space:nowrap;font-weight:600}
+  .texte-court{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-family:'Playfair Display',Georgia,serif;font-style:italic}
+  .messages{display:flex;flex-direction:column}
+  .msg{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--trait)}
+  .msg:last-child{border-bottom:0}
+  .rond{flex:none;width:34px;height:34px;border-radius:50%;background:#3b4a70;display:grid;place-items:center;font-weight:600}
+  .msg-corps{flex:1;min-width:0}
+  .msg-tete{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:baseline}
+  .msg-tete small{color:var(--doux)}
+  .msg p{white-space:pre-line;margin:4px 0;word-wrap:break-word}
+  .msg q{display:block;color:var(--doux);font-size:.8rem;font-style:italic;quotes:none}
+  .vide-txt{color:var(--doux);padding:8px 0}
+  #etat{color:var(--doux);font-size:.875rem}
+  #etat.erreur{color:var(--rouge)}
+  /* Écran de connexion */
+  #porte{min-height:80vh;display:grid;place-items:center}
+  #porte .carte{max-width:420px;width:100%;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;padding:32px 24px}
+  #porte .cadenas{font-size:2.2rem}
+  #porte p{color:var(--doux);font-size:.9rem}
+  .btn-google{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1f2937;border:0;padding:10px 18px;border-radius:10px;font-weight:600}
+  .btn-google:hover{background:#f1f5f9}
+  [hidden]{display:none!important}
+  @media (max-width:560px){body{padding:16px 12px 40px}.carte{padding:16px}}
+</style>
+</head>
+<body>
+
+<!-- Écran affiché tant que le propriétaire n'est pas connecté -->
+<section id="porte">
+  <div class="carte">
+    <div class="cadenas" aria-hidden="true">🔒</div>
+    <h1>Espace privé</h1>
+    <p id="porte-texte">Vérification de la connexion…</p>
+    <button class="btn btn-google" id="btn-connexion" type="button" hidden>
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+      Se connecter avec Google
+    </button>
+    <a href="index.html">Retour au site</a>
+  </div>
+</section>
+
+<!-- Tableau de bord (visible seulement pour le propriétaire) -->
+<main id="tableau" hidden>
+  <div class="entete">
+    <div>
+      <h1>Statistiques</h1>
+      <a href="index.html">← Retour au site</a>
+    </div>
+    <div class="compte">
+      <img id="photo" alt="" referrerpolicy="no-referrer">
+      <span id="email"></span>
+      <button class="btn" id="btn-deconnexion" type="button">Se déconnecter</button>
+    </div>
+  </div>
+
+  <div class="outils">
+    <label>Période :
+      <select id="periode">
+        <option value="7">7 derniers jours</option>
+        <option value="30" selected>30 derniers jours</option>
+        <option value="90">90 derniers jours</option>
+        <option value="365">12 derniers mois</option>
+      </select>
+    </label>
+    <button class="btn" id="actualiser" type="button">Actualiser</button>
+    <button class="btn" id="exporter" type="button">Exporter les messages (CSV)</button>
+    <span id="etat" role="status"></span>
+  </div>
+
+  <section class="chiffres">
+    <div class="carte"><b id="likes">–</b><span>J'aime au total</span></div>
+    <div class="carte"><b id="nb-total">–</b><span>Commentaires au total</span></div>
+    <div class="carte"><b id="nb">–</b><span>Commentaires sur la période</span></div>
+    <div class="carte"><b id="croissance">–</b><span>Par rapport à la période d'avant</span></div>
+  </section>
+
+  <section class="carte">
+    <h2>Commentaires par jour</h2>
+    <div id="graphe"></div>
+    <div class="bornes"><span id="borne-debut"></span><span>Aujourd'hui</span></div>
+    <div id="info-barre">Touchez ou survolez une barre pour voir le détail.</div>
+  </section>
+
+  <section class="carte">
+    <h2>Les textes les plus aimés</h2>
+    <table><thead><tr><th>#</th><th>Texte</th><th>J'aime</th></tr></thead><tbody id="top"></tbody></table>
+  </section>
+
+  <section class="carte">
+    <h2>Les textes les plus commentés</h2>
+    <table><thead><tr><th>#</th><th>Texte</th><th>Comm.</th></tr></thead><tbody id="top-comm"></tbody></table>
+  </section>
+
+  <section class="carte">
+    <div class="entete" style="margin-bottom:12px">
+      <h2 style="margin:0">Commentaires reçus sur la période</h2>
+      <input type="search" id="filtre" placeholder="Filtrer (nom, mot…)" aria-label="Filtrer les commentaires">
+    </div>
+    <div class="messages" id="messages"></div>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+import { getFirestore, collection, getDocs, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+
+// ⚠️ Seule cette adresse peut voir les statistiques
+const PROPRIETAIRE = "daslindieudonne2@gmail.com";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDjitSjtAhOtVwPocgVOYeZnT-EztRjTFU",
+  authDomain: "daslin-citations.firebaseapp.com",
+  projectId: "daslin-citations",
+  appId: "1:279946650280:web:f6075e489665667320d89d"
+});
+const db = getFirestore(app);
+const auth = getAuth(app);
+const fournisseur = new GoogleAuthProvider();
+fournisseur.setCustomParameters({ prompt: "select_account" });
+
+const $ = id => document.getElementById(id);
+const JOUR = 86400000;
+let likes = [], messages = [], textes = {}, textesParDebut = {};
+
+/* ---------- Connexion ---------- */
+function montrerPorte(texte, bouton = true) {
+  $("tableau").hidden = true;
+  $("porte").hidden = false;
+  $("porte-texte").textContent = texte;
+  $("btn-connexion").hidden = !bouton;
+}
+
+$("btn-connexion").onclick = async () => {
+  $("btn-connexion").disabled = true;
+  try {
+    await signInWithPopup(auth, fournisseur);
+  } catch (e) {
+    if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") {
+      await signInWithRedirect(auth, fournisseur);
+    } else if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") {
+      montrerPorte(messageErreurAuth(e));
+    }
+  }
+  $("btn-connexion").disabled = false;
+};
+$("btn-deconnexion").onclick = () => signOut(auth);
+getRedirectResult(auth).catch(e => montrerPorte(messageErreurAuth(e)));
+
+function messageErreurAuth(e) {
+  if (e.code === "auth/unauthorized-domain") return "Ce site n'est pas encore autorisé dans Firebase (Authentication → Paramètres → Domaines autorisés).";
+  if (e.code === "auth/operation-not-allowed" || e.code === "auth/configuration-not-found") return "La connexion Google n'est pas encore activée dans Firebase (Authentication → Méthode de connexion → Google).";
+  return "Connexion impossible : " + (e.message || e.code);
+}
+
+onAuthStateChanged(auth, async user => {
+  if (!user) return montrerPorte("Cette page est réservée au propriétaire du site. Connectez-vous pour continuer.");
+  if ((user.email || "").toLowerCase() !== PROPRIETAIRE || !user.emailVerified) {
+    await signOut(auth);
+    return montrerPorte("Accès refusé : ce compte n'est pas autorisé à voir les statistiques.");
+  }
+  $("porte").hidden = true;
+  $("tableau").hidden = false;
+  $("email").textContent = user.email;
+  if (user.photoURL) $("photo").src = user.photoURL; else $("photo").hidden = true;
+  charger();
+});
+
+/* ---------- Données ---------- */
+// Même calcul que sur le site, pour retrouver le texte de chaque J'aime
+function cle(texte) {
+  let h = 0;
+  for (let i = 0; i < texte.length; i++) { h = ((h << 5) - h) + texte.charCodeAt(i); h |= 0; }
+  return "q_" + Math.abs(h);
+}
+
+// Lit les citations dans index.html : les nouveaux textes sont pris en compte automatiquement
+async function lireTextes() {
+  try {
+    const page = await (await fetch("index.html", { cache: "no-store" })).text();
+    const debut = page.indexOf("const citations");
+    let fin = page.indexOf("const PHOTOS", debut);
+    if (fin < 0) fin = page.indexOf("const ambiances", debut);
+    if (debut < 0 || fin < 0) return;
+    const citations = new Function(page.slice(debut, fin) + "; return citations;")();
+    textes = {}; textesParDebut = {};
+    Object.values(citations).flat().forEach(t => {
+      const affiche = `« ${t} »`;
+      textes[cle(affiche)] = t;
+      textesParDebut[affiche.slice(0, 160)] = t;
+    });
+  } catch { /* les textes resteront « Texte modifié ou supprimé » */ }
+}
+
+function nomTexte(t) {
+  return (t || "").replace(/^« | »$/g, "");
+}
+
+async function charger() {
+  etat("Chargement…");
+  $("actualiser").disabled = true;
+  try {
+    const [l, m] = await Promise.all([
+      getDocs(collection(db, "likes")),
+      getDocs(collection(db, "encouragements")),
+      lireTextes()
+    ]);
+    likes = l.docs.map(d => ({ id: d.id, count: Number(d.data().count) || 0 }));
+    messages = m.docs.map(d => {
+      const x = d.data();
+      return {
+        id: d.id,
+        auteur: (x.auteur || "Anonyme").toString(),
+        message: (x.message || "").toString(),
+        citation: (x.citation || "").toString(),
+        date: x.createdAt?.toDate ? x.createdAt.toDate() : null
+      };
+    }).sort((a, b) => (b.date || 0) - (a.date || 0));
+    etat("Mis à jour à " + new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }));
+    afficher();
+  } catch (e) {
+    etat(e.code === "permission-denied"
+      ? "Accès aux données refusé par Firebase. Vérifiez les règles Firestore."
+      : "Impossible de lire les données. Vérifiez votre connexion, puis cliquez sur Actualiser.", true);
+  }
+  $("actualiser").disabled = false;
+}
+
+function etat(t, erreur = false) {
+  $("etat").textContent = t;
+  $("etat").classList.toggle("erreur", erreur);
+}
+
+/* ---------- Affichage ---------- */
+function bornes(n) {
+  const aujourdhui = new Date(); aujourdhui.setHours(0, 0, 0, 0);
+  const debut = new Date(aujourdhui); debut.setDate(debut.getDate() - n + 1);
+  const avant = new Date(debut); avant.setDate(avant.getDate() - n);
+  return { debut, avant };
+}
+
+function periodeActuelle() {
+  const n = Number($("periode").value);
+  const { debut } = bornes(n);
+  return messages.filter(m => m.date && m.date >= debut);
+}
+
+function afficher() {
+  const n = Number($("periode").value);
+  const { debut, avant } = bornes(n);
+  const periode = periodeActuelle();
+  const precedents = messages.filter(m => m.date && m.date >= avant && m.date < debut).length;
+
+  $("likes").textContent = likes.reduce((s, l) => s + l.count, 0).toLocaleString("fr-FR");
+  $("nb-total").textContent = messages.length.toLocaleString("fr-FR");
+  $("nb").textContent = periode.length.toLocaleString("fr-FR");
+  const c = $("croissance");
+  c.className = "";
+  if (!precedents) c.textContent = periode.length ? "Nouveau" : "–";
+  else {
+    const ecart = Math.round((periode.length - precedents) / precedents * 100);
+    c.textContent = (ecart > 0 ? "+" : "") + ecart + " %";
+    c.className = ecart > 0 ? "hausse" : ecart < 0 ? "baisse" : "";
+  }
+
+  // Graphique (par jour, ou par semaine au-delà de 90 jours)
+  const pas = n > 90 ? 7 : 1;
+  const nbBarres = Math.ceil(n / pas);
+  const valeurs = Array(nbBarres).fill(0);
+  periode.forEach(m => {
+    const j = Math.round((new Date(m.date).setHours(0, 0, 0, 0) - debut) / JOUR);
+    const i = Math.floor(j / pas);
+    if (i >= 0 && i < nbBarres) valeurs[i]++;
+  });
+  const max = Math.max(1, ...valeurs);
+  $("graphe").replaceChildren(...valeurs.map((v, i) => {
+    const barre = document.createElement("i");
+    const d = new Date(debut); d.setDate(d.getDate() + i * pas);
+    barre.style.height = Math.max(v / max * 100, 1.5) + "%";
+    if (!v) barre.className = "vide";
+    const libelle = (pas === 1 ? d.toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" }) : "Semaine du " + d.toLocaleDateString("fr-FR", { day: "numeric", month: "short" }))
+      + " : " + v + " commentaire" + (v > 1 ? "s" : "");
+    barre.title = libelle;
+    barre.tabIndex = 0;
+    barre.onmouseenter = barre.onfocus = barre.onclick = () => $("info-barre").textContent = libelle;
+    return barre;
+  }));
+  $("borne-debut").textContent = debut.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+
+  // Top J'aime
+  remplirTop("top", [...likes].filter(l => l.count > 0).sort((a, b) => b.count - a.count).slice(0, 10)
+    .map(l => [textes[l.id] || "Texte modifié ou supprimé", l.count]), "Aucun J'aime pour le moment.");
+
+  // Top commentaires
+  const parTexte = {};
+  messages.forEach(m => { if (m.citation) parTexte[m.citation] = (parTexte[m.citation] || 0) + 1; });
+  remplirTop("top-comm", Object.entries(parTexte).sort((a, b) => b[1] - a[1]).slice(0, 10)
+    .map(([c, nb]) => [textesParDebut[c] || nomTexte(c), nb]), "Aucun commentaire pour le moment.");
+
+  afficherMessages();
+}
+
+function remplirTop(id, lignes, vide) {
+  const corps = $(id);
+  corps.replaceChildren();
+  if (!lignes.length) {
+    const tr = document.createElement("tr"), td = document.createElement("td");
+    td.colSpan = 3; td.className = "vide-txt"; td.textContent = vide;
+    tr.append(td); corps.append(tr); return;
+  }
+  lignes.forEach(([texte, nb], i) => {
+    const tr = document.createElement("tr");
+    const a = document.createElement("td"); a.textContent = i + 1;
+    const b = document.createElement("td"); const div = document.createElement("div");
+    div.className = "texte-court"; div.textContent = texte; div.title = texte; b.append(div);
+    const c = document.createElement("td"); c.textContent = nb;
+    tr.append(a, b, c); corps.append(tr);
+  });
+}
+
+function afficherMessages() {
+  const q = $("filtre").value.trim().toLowerCase();
+  const liste = periodeActuelle().filter(m => !q || (m.auteur + " " + m.message + " " + m.citation).toLowerCase().includes(q));
+  const zone = $("messages");
+  zone.replaceChildren();
+  if (!liste.length) {
+    const p = document.createElement("p"); p.className = "vide-txt";
+    p.textContent = q ? "Aucun commentaire ne correspond à ce filtre." : "Aucun commentaire sur cette période.";
+    zone.append(p); return;
+  }
+  liste.forEach(m => {
+    const ligne = document.createElement("div"); ligne.className = "msg";
+    const rond = document.createElement("span"); rond.className = "rond"; rond.textContent = m.auteur.charAt(0).toUpperCase() || "A";
+    const corps = document.createElement("div"); corps.className = "msg-corps";
+    const tete = document.createElement("div"); tete.className = "msg-tete";
+    const nom = document.createElement("strong"); nom.textContent = m.auteur;
+    const droite = document.createElement("span");
+    const date = document.createElement("small");
+    date.textContent = m.date.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) + " à " + m.date.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) + "  ";
+    const suppr = document.createElement("button"); suppr.type = "button"; suppr.className = "btn-suppr"; suppr.textContent = "Supprimer";
+    suppr.onclick = () => supprimer(m, suppr);
+    droite.append(date, suppr);
+    tete.append(nom, droite);
+    const texte = document.createElement("p"); texte.textContent = m.message;
+    const cit = document.createElement("q"); cit.textContent = m.citation ? "Sur : " + nomTexte(textesParDebut[m.citation] || m.citation).slice(0, 110) + "…" : "";
+    corps.append(tete, texte, cit);
+    ligne.append(rond, corps);
+    zone.append(ligne);
+  });
+}
+
+async function supprimer(m, bouton) {
+  if (!confirm("Supprimer définitivement ce commentaire de « " + m.auteur + " » ?")) return;
+  bouton.disabled = true;
+  try {
+    await deleteDoc(doc(db, "encouragements", m.id));
+    messages = messages.filter(x => x.id !== m.id);
+    afficher();
+    etat("Commentaire supprimé.");
+  } catch (e) {
+    bouton.disabled = false;
+    etat(e.code === "permission-denied" ? "Suppression refusée : ajoutez les règles Firestore indiquées." : "Suppression impossible.", true);
+  }
+}
+
+/* ---------- Export CSV ---------- */
+$("exporter").onclick = () => {
+  const champ = v => '"' + String(v ?? "").replace(/"/g, '""') + '"';
+  const lignes = [["Date", "Nom", "Commentaire", "Texte"].map(champ).join(";")];
+  periodeActuelle().forEach(m => lignes.push([m.date.toLocaleString("fr-FR"), m.auteur, m.message, nomTexte(textesParDebut[m.citation] || m.citation)].map(champ).join(";")));
+  const blob = new Blob(["\ufeff" + lignes.join("\r\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "commentaires-" + new Date().toISOString().slice(0, 10) + ".csv";
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+$("periode").onchange = afficher;
+$("filtre").oninput = afficherMessages;
+$("actualiser").onclick = charger;
+</script>
+</body>
+</html>

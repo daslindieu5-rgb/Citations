@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Les mots qui guérissent — DASLIN</title>
+  <meta name="description" content="Des poèmes d’amour, des citations et le roman « Un amour perdu », par Daslin Dieudonné.">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9D%A4%3C/text%3E%3C/svg%3E">
+  <link rel="preload" as="image" href="images/champ.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://daslindieu5-rgb.github.io/Citations/">
+  <meta property="og:title" content="Les mots qui guérissent">
+  <meta property="og:description" content="Des poèmes d’amour et le roman « Un amour perdu », par Daslin Dieudonné.">
+  <meta property="og:image" content="https://daslindieu5-rgb.github.io/Citations/partage.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at top right, #1e293b 0%, #0f172a 60%, #090d16 100%);
+      --bg-photo: none;
+      --card-bg: rgba(30, 41, 59, 0.72);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #e11d48;
+      --accent-soft: rgba(225, 29, 72, 0.15);
+      --wa-color: #22c55e;
+      --fb-color: #3b82f6;
+      --img-color: #a855f7;
+      --radius: 18px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        linear-gradient(180deg, rgba(9, 13, 22, 0.78) 0%, rgba(15, 23, 42, 0.84) 55%, rgba(9, 13, 22, 0.94) 100%),
+        var(--bg-photo, none) center / cover no-repeat fixed,
+        var(--bg-gradient);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+      transition: background 0.5s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand { display: flex; flex-direction: column; }
+
+    .brand h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .reseaux {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-shrink: 0;
+    }
+
+    .reseaux a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      text-decoration: none;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .reseaux a:hover {
+      transform: translateY(-2px);
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 3rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .top-tools {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 240px;
+      max-width: 360px;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 0.9rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 0.55rem 1rem 0.55rem 2.3rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.875rem;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .cat-btn {
+      padding: 0.5rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .cat-btn:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+    }
+
+    #carte {
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: clamp(2rem, 5vw, 3.25rem) clamp(1.5rem, 4vw, 3rem);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .quote-icon { font-size: 1.85rem; color: var(--accent); opacity: 0.85; }
+
+    .badge-cat {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #fda4af;
+      background: var(--accent-soft);
+      padding: 0.28rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    #citation-texte {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.2rem, 2.8vw, 1.7rem);
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--text-main);
+      max-width: 44ch;
+      white-space: pre-line;
+      transition: opacity 0.2s ease;
+    }
+
+    .signature {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .compteur {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    .actions-principales {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      width: 100%;
+      margin-top: 0.4rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.6rem 1.15rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-nav {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+    .btn-nav:hover { background: rgba(255, 255, 255, 0.16); border-color: rgba(255, 255, 255, 0.25); }
+
+    .btn-random {
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border-color: rgba(251, 191, 36, 0.3);
+    }
+    .btn-random:hover { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+
+    .btn-fav {
+      background: var(--accent-soft);
+      color: #fda4af;
+      border-color: rgba(225, 29, 72, 0.3);
+    }
+    .btn-fav:hover, .btn-fav.is-fav {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      box-shadow: 0 4px 14px rgba(225, 29, 72, 0.35);
+    }
+
+    .btn-copy {
+      background: rgba(148, 163, 184, 0.12);
+      color: #e2e8f0;
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+    .btn-copy:hover { background: rgba(148, 163, 184, 0.25); color: #fff; }
+
+    .partage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      width: 100%;
+    }
+
+    .btn-wa {
+      background: rgba(34, 197, 94, 0.14);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+    .btn-wa:hover { background: var(--wa-color); color: #052e16; border-color: var(--wa-color); }
+
+    .btn-fb {
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      border-color: rgba(59, 130, 246, 0.3);
+    }
+    .btn-fb:hover { background: var(--fb-color); color: #fff; border-color: var(--fb-color); }
+
+    .btn-img {
+      background: rgba(168, 85, 247, 0.15);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.35);
+    }
+    .btn-img:hover { background: var(--img-color); color: #fff; border-color: var(--img-color); }
+
+    .encouragement-box {
+      width: 100%;
+      padding: 1.15rem 1.25rem;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .encouragement-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .encouragement-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    #encouragement-form {
+      width: 100%;
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-top: 0.25rem;
+    }
+
+    #encouragement-form input,
+    #encouragement-form textarea {
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 0.875rem;
+    }
+
+    #encouragement-form textarea {
+      resize: vertical;
+    }
+
+    #encouragements-liste {
+      width: 100%;
+      max-width: 520px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .shortcut-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      opacity: 0.75;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    footer a { color: #fda4af; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+    #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      header { flex-direction: column; align-items: flex-start; }
+      .reseaux { align-self: flex-end; margin-top: 0; }
+      .actions-principales .btn, .partage-bar .btn { flex: 1 1 44%; }
+    }
+    /* --- Améliorations design --- */
+    .liens-haut{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:.25rem auto 0;padding:0 1.5rem}
+    .pilule{display:inline-flex;align-items:center;gap:.45rem;font-family:inherit;font-size:.9rem;font-weight:500;line-height:1.2;color:#fda4af;background:rgba(225,29,72,.08);border:1px solid rgba(253,164,175,.45);border-radius:999px;padding:.6rem 1.15rem;cursor:pointer;text-decoration:none;transition:var(--transition)}
+    .pilule:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-1px)}
+    .quote-icon{color:var(--accent)}
+    .badge-cat{color:#fff;background:color-mix(in srgb,var(--accent) 28%,transparent)}
+    #carte{transition:border-color .4s ease}
+    #carte:hover{border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+    .cat-btn.active{box-shadow:0 4px 14px color-mix(in srgb,var(--accent) 40%,transparent)}
+    .search-box input::placeholder{color:#94a3b8}
+    :focus-visible{outline:2px solid #fda4af;outline-offset:2px}
+    .video-miniature{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#000 center/cover no-repeat}
+    .video-miniature::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55))}
+    .video-miniature span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:68px;height:68px;border-radius:50%;background:rgba(225,29,72,.92);display:grid;place-items:center;color:#fff;font-size:1.5rem;z-index:1;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s}
+    .video-miniature:hover span{transform:translate(-50%,-50%) scale(1.08)}
+    .video-compteur{font-size:.8rem;color:var(--text-muted);align-self:center}
+    .titre-pour-toi{font-family:'Playfair Display',Georgia,serif!important}
+    #accueil h2{font-family:'Playfair Display',Georgia,serif!important}
+    #accueil{animation:fondu .5s ease}
+    @keyframes fondu{from{opacity:0}to{opacity:1}}
+    @media (max-width:640px){.shortcut-hint{display:none}.partage-bar .btn{flex:1 1 30%;padding:.6rem .5rem}.partage-bar .btn-img .txt-long{display:none}}
+    @media (min-width:641px){.partage-bar .btn-img .txt-court{display:none}}
+    @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+    #firebase-zone{width:100%;display:flex;flex-direction:column;align-items:center;gap:.6rem;margin-top:-.4rem}
+    #firebase-zone .actions{justify-content:center;gap:1.6rem}
+    #firebase-zone .ico{display:inline-flex;align-items:center;gap:.4rem;padding:.4rem .8rem;border-radius:999px;transition:var(--transition)}
+    #firebase-zone .ico:hover{background:rgba(255,255,255,.08)}
+    #zone-comm{width:100%;display:flex;flex-direction:column;align-items:center;padding-top:.6rem;border-top:1px solid rgba(255,255,255,.08)}
+    .pilule-old{display:inline-block;font:inherit;color:#ff8fa3;background:none;border:1px solid #ff8fa3;border-radius:999px;padding:10px 20px;margin:4px;cursor:pointer}
+  .actions{display:flex;gap:22px}
+  .ico{background:none;border:0;color:#edf1fa;font-size:1.25rem;cursor:pointer;padding:6px 0}
+  .ico.aime,.ico.aime i{color:#ff4d6d}
+  #encouragements-liste{margin:10px 0;text-align:left}
+  .comm{display:flex;gap:10px;padding:8px 0;white-space:pre-line}
+  .comm>span{flex:none;width:32px;height:32px;border-radius:50%;background:#3b4a70;display:grid;place-items:center}
+  #accueil{position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center;color:#fff;background-size:cover;background-position:center}
+  #accueil[hidden]{display:none}
+  #accueil h2{font:italic 400 2.6rem Georgia,serif;margin:0}
+  #accueil div{font:1.2rem/1.6 Georgia,serif;max-width:24rem}
+  .titre-pour-toi{font:italic 400 1.6rem Georgia,serif;text-align:center;margin:0 0 12px}
+  .video-cadre{position:relative;width:100%;max-width:340px;aspect-ratio:9/16;margin:0 auto;border-radius:14px;overflow:hidden;background:#000}
+  .video-cadre iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .actions-video{display:flex;gap:10px;justify-content:center;margin-top:12px}
+</style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>Les mots qui guérissent</h1>
+      <p>Des mots qui touchent le cœur. — DASLIN</p>
+    </div>
+
+    <nav class="reseaux" aria-label="Réseaux sociaux">
+      <a href="https://www.facebook.com/share/1AK5RFvZyx/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+      </a>
+      <a href="https://www.instagram.com/Daslin20_officiel" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+      <a href="https://youtube.com/@au-dela-des-mots" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
+    </nav>
+  </header>
+  <p class="liens-haut"><a href="roman.html" class="pilule"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Lire mon roman : Un amour perdu</a> <button type="button" id="btn-partager" class="pilule" aria-label="Partager le site"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>Partager le site</button></p>
+
+  <main>
+    <div class="top-tools">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input type="search" id="search-input" placeholder="Chercher un mot (paix, silence, cœur...)" aria-label="Rechercher une citation">
+      </div>
+      <button class="btn btn-random" id="btn-random" type="button">
+        <i class="fa-solid fa-shuffle"></i> Hasard
+      </button>
+    </div>
+
+    <div class="categories" id="categories" role="group" aria-label="Catégories de citations"></div>
+
+    <section id="carte" aria-live="polite">
+      <i class="fa-solid fa-quote-left quote-icon" aria-hidden="true"></i>
+      <span class="badge-cat" id="badge-cat">Citation du jour</span>
+      <blockquote id="citation-texte">Chargement...</blockquote>
+      <div class="signature">— Daslin20_officiel</div>
+      <div class="compteur" id="compteur">1 / 1</div>
+
+      <div id="firebase-zone" aria-label="J'aime et commentaires">
+        <div class="actions">
+          <button class="ico" id="btn-firebase-like" type="button" aria-label="J'aime"><i class="fa-solid fa-heart"></i> <span id="firebase-like-count">0</span></button>
+          <button class="ico" id="btn-comm" type="button" aria-label="Commentaires" aria-expanded="false"><i class="fa-regular fa-comment"></i> <span id="nb-comm">0</span></button>
+        </div>
+        <div id="zone-comm" hidden>
+          <div id="encouragements-liste"></div>
+          <form id="encouragement-form">
+            <input id="enc-auteur" type="text" maxlength="40" placeholder="Votre nom (facultatif)">
+            <textarea id="enc-message" rows="1" maxlength="350" required placeholder="Ajouter un commentaire…"></textarea>
+            <button class="btn btn-nav" type="submit">Publier</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="actions-principales">
+        <button class="btn btn-nav" id="btn-prev" type="button">
+          <i class="fa-solid fa-chevron-left"></i> Précédente
+        </button>
+        <button class="btn btn-nav" id="btn-next" type="button">
+          Suivante <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button class="btn btn-fav" id="btn-fav" type="button">
+          <i class="fa-regular fa-heart" id="fav-icon"></i> <span id="fav-label">Favori</span>
+        </button>
+        <button class="btn btn-copy" id="btn-copy" type="button">
+          <i class="fa-regular fa-copy"></i> Copier
+        </button>
+      </div>
+
+      <div class="partage-bar">
+        <button class="btn btn-img" id="btn-download" type="button">
+          <i class="fa-solid fa-image"></i> <span class="txt-long">Télécharger en image</span><span class="txt-court">Image</span>
+        </button>
+        <a class="btn btn-wa" id="wa" href="#" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp
+        </a>
+        <a class="btn btn-fb" id="fb" href="#" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-facebook-f"></i> Facebook
+        </a>
+      </div>
+    </section>
+
+    <section id="pour-toi" class="encouragement-box" aria-label="Pour toi">
+      <h2 class="titre-pour-toi">Pour toi</h2>
+      <div class="video-cadre" id="video-cadre"></div>
+      <div class="actions-video">
+        <button class="btn btn-nav" id="video-prec" type="button" aria-label="Vidéo précédente"><i class="fa-solid fa-chevron-left"></i></button>
+        <span class="video-compteur" id="video-compteur">1 / 5</span>
+        <button class="btn btn-nav" id="video-suiv" type="button" aria-label="Vidéo suivante"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <p class="shortcut-hint">Astuce clavier : <strong>&larr;</strong> / <strong>&rarr;</strong> pour naviguer, <strong>C</strong> pour copier.</p>
+  </main>
+
+  <footer>
+    &copy; 2026 Daslin20_officiel — Les mots qui guérissent · <a href="https://www.facebook.com/share/1AK5RFvZyx/" target="_blank" rel="noopener noreferrer">Réagir sur Facebook</a>
+  </footer>
+
+  <div id="toast" role="status"></div>
+
+  <script>
+    const citations = {
+      Amour: [
+        "Je sais que je suis un peu en retard pour être ton premier amour, alors laisse-moi être ton dernier.",
+        "Trois choses à savoir sur mon cœur :\n1. Il t'appartient.\n2. Il est condamné à t'aimer.\n3. Il ne supporte personne d'autre à part toi.",
+        "Je ne te promets pas une histoire parfaite... Je te promets seulement de faire de mon mieux pour ne jamais abandonner la nôtre.",
+        "Aujourd'hui, je suis fier de dire que j'ai rencontré la meilleure personne qui pouvait exister...",
+        "Tu sais que je t'aime, et tu sais combien de fois mes larmes ont coulé chaque fois que tu m'as rejeté. Malgré tout ce que je fais pour te prouver la sincérité de mes sentiments, je continue de t'aimer. J'ai besoin de toi, mais je ne veux pas que tu joues avec mes sentiments. Je te demande simplement d'être sincère avec moi, car mon cœur ne mérite pas d'être blessé davantage.",
+        "Tous les soirs je m'endors en pensant à toi, et tous les matins je me réveille en pensant encore à toi. Tu comptes beaucoup pour moi...",
+        "Peu importe ton apparence, peu importe comment les gens te traitent, sache que tu as toujours été tout ce que je voulais. Je t'aime.",
+        "Un jour, la distance s'effacera comme un souvenir lointain, et nous vivrons enfin ensemble, unis par l'amour qui nous a toujours guidés.",
+        "Si je pouvais te partager mes souvenirs, tu verrais la beauté de chaque instant passé à tes côtés.",
+        "Tu sais, même si je ne suis pas la meilleure personne qui existe, je veux que tu saches que je suis prêt à faire tout ce qui est possible pour rendre ton cœur heureux.",
+        "Quand nous nous sommes rencontrés pour la première fois, je ne voulais m'impliquer avec personne. Je n'avais ni le temps, ni l'énergie, et je ne pensais pas que j'étais prêt pour ça, mais tu as été une si bonne personne avec moi que je me suis laissé emporter petit à petit et que je me suis retrouvé à tomber amoureux de toi.",
+        "Un jour, nous n'enverrons plus de SMS, mais nous serons dans la même maison, dans le même lit, heureux et unis.",
+        "Je n'ai pas besoin d'une femme parfaite, tout ce dont j'ai besoin c'est toi, et toi seule. Je t'aime.",
+        "La lune est loin mais toujours belle, cela me rappelle toi : toujours belle mais loin de moi.",
+        "Chaque soir avant de m'endormir, je regarde tes photos, je regarde comme tu es belle. Je veux te voir devant moi, tu me manques.",
+        "Si l'amour que je te donne en ce moment ne suffit pas, dis-le-moi pour que je puisse demander à Dieu de me donner plus d'amour à te donner, car de toute façon ma place est à tes côtés. Je t'aime.",
+        "Aimer quelqu'un, c'est accepter que sa présence devienne une paix dans le tumulte de nos jours.",
+        "Le vrai amour ne se prouve pas par les promesses faciles, mais par la constance dans le silence.",
+        "Certaines rencontres ne sont pas faites pour durer toujours, mais pour nous apprendre à aimer plus sincèrement."
+      ],
+      "Déception": [
+        "J'ai réparé des cœurs que je n'avais même pas brisés. En retour, ils ont brisé le mien.",
+        "Je ne sais pas quoi te dire... Je ne sais pas quoi faire... Je ne sais pas quoi t'offrir pour que tu me pardonnes. Je voudrais simplement retrouver ton sourire et réparer ce que j'ai brisé.",
+        "Quelqu'un m'a dit un jour : « N'aie jamais peur de perdre une personne. » Mais moi, j'ai peur de te perdre, toi... Malgré toutes nos disputes, même celles qui n'ont aucune importance... malgré tout ce que les gens peuvent dire sur toi... j'ai toujours cette peur au fond de moi. Parce que tu comptes énormément pour moi.",
+        "Ce qui fait le plus mal, ce n'est pas le départ des autres, c'est le vide qu'ils laissent dans nos habitudes.",
+        "On ne regrette pas d'avoir été sincère, on regrette juste d'avoir offert cette sincérité à quelqu'un qui ne savait pas la porter.",
+        "Parfois, le silence est la réponse la plus honnête qu'on puisse recevoir."
+      ],
+      "Lettres": [
+        "J'espère qu'un jour tu comprendras que, malgré les erreurs que je fais, je suis la personne la plus sincère avec toi. Je te laisse la totalité de mes pensées sans aucune gêne. Sache que je t'aime plus que tout au monde...",
+        "Je prie pour que tu ne changes jamais. Tu es une bonne personne. Malgré la distance qui nous sépare, malgré la barrière, je ne cesserai jamais de t'aimer. Et le jour où nous nous rencontrerons, j'aimerais que chaque seconde passée à tes côtés devienne une éternité. Tu me manques tellement que parfois je perds le sommeil.",
+        "Un jour, je mourrai peut-être sans te dire au revoir, mais jamais sans te remercier, parce que tu m'as offert l'une des plus belles histoires d'amour qui existent... Je t'aime.",
+        "Je suis là, assis devant une petite lettre posée sur la table, avec deux verres de champagne, une bougie allumée et un magnifique bouquet de tes fleurs préférées. J'admire tes photos, un sourire aux lèvres, en attendant ton retour.\n\nTu sais, je ne cesse de penser à toi. Je suis là, debout près de la porte, prêt à t'accueillir, prêt à te serrer dans mes bras.\n\nAujourd'hui, les étoiles illuminent le ciel... Et toi, je veux que tu illumines ma vie. Tu me manques terriblement... Je suis là, les bras grands ouverts, avec un cœur qui n'attend que toi.",
+        "J'ai envie de te le dire une dernière fois. Mais une dernière fois ne suffira pas, j'avais peur de te dire qu'en silence, je souffre, j'ai juste envie de te dire que je t'aime, te dire que j'ai besoin de toi."
+      ],
+      "Réflexions": [
+        "Le monde est rempli de règles. Des distances qu'on ne peut pas franchir, des silences qu'on ne peut pas briser. On nous apprend qu'aimer, c'est être là. Être présent. Être physiquement aux côtés de l'autre. Mais...",
+        "« Bisous, câlins » ce n'est pas l'amour... « Faire des promesses » ce n'est pas l'amour... « Parler H24 » ce n'est pas l'amour... « S'adorer et s'aimer » ce n'est pas l'amour... « Lui dire : Je t'aime » ce n'est pas l'amour... Qu'est-ce que l'amour ?"
+      ],
+      Vie: [
+        "La vie ne te donne pas toujours ce que tu demandes, elle te prépare à ce que tu mérites.",
+        "Chaque cicatrice est une preuve silencieuse que tu as survécu à un jour que tu croyais impossible.",
+        "On avance vraiment le jour où l'on cesse de vouloir tout contrôler."
+      ],
+      Motivation: [
+        "Même les plus grands édifices commencent par une seule pierre posée avec patience.",
+        "Ne sous-estime jamais la force d'un pas régulier quand le chemin semble trop long.",
+        "Ton futur te remerciera pour la discipline que tu t'imposes aujourd'hui."
+      ],
+      Espoir: [
+        "Mon Dieu, je suis fatigué, mais j'ai confiance en toi.",
+        "Après chaque nuit interminable, la lumière finit toujours par trouver une fissure pour entrer.",
+        "Ce n'est pas parce que tu ne vois pas encore le résultat que rien ne pousse sous la terre.",
+        "Garde la foi en tes lendemains : le meilleur chapitre n'est pas encore écrit."
+      ],
+      "Poésie": [
+        "Nous sommes faits de souvenirs que le temps efface, et de mots qui refusent de mourir.",
+        "Le cœur est une maison fragile : on y entre souvent sans frapper, et on en sort sans fermer la porte.",
+        "Il y a des silences qui parlent plus fort que tous les discours du monde.",
+        "Je te demande simplement d'être sincère avec moi. Tu sais que je souffre, tu sais à quel point mon cœur est vide, un vide que même mes larmes et l'alcool ne peuvent combler, et combien je me sens perdu parfois.\n\nJe ne te demande pas de réparer toutes mes blessures. Ne joue pas avec mes sentiments.",
+        "Tu es mon cœur.\nTu es mon âme.\nTu es mon oxygène.\nTu es ma source de bonheur.\nTu es la seule personne que j'ai peur de perdre.\nTu es mon plus beau chapitre.\nEt si je pouvais choisir encore une fois... je te choisirais encore, sans hésiter.",
+        "Avant, je ne croyais pas à l'amour, mais depuis le jour où je t'ai rencontré, je sens que mon cœur est en feu...\n\nTu me rends heureux(se).\n\nJe t'aime.",
+        "Tu n'es pas seulement une personne que j'aime... tu es devenue une partie de ma vie que je n'imagine plus sans toi.",
+        "Merci de m'aimer même quand je suis triste.\nMerci de m'aimer même quand je suis en difficulté, même si la vie ne me sourit pas.\nMerci de m'aimer même si je n'ai pas d'argent, pas de voiture.\nMerci de m'aimer à travers les bons moments et les mauvais moments.\nMerci de faire partie de ma vie, si triste soit-elle.\n\nMerci d'avoir éclairé mon chemin.",
+        "Je n'ai pas peur d'aimer, j'ai peur de donner mon cœur à quelqu'un qui ne saura jamais combien il m'a fallu de courage pour lui faire confiance.",
+        "Tu peux être fâchée contre moi chaque jour, tu resteras toujours unique à mes yeux, et surtout... tu seras toujours ma personne préférée.",
+        "Si un jour je n'étais plus là, si un jour le destin venait à m'emporter, je veux que tu saches que je t'ai aimé. J'ai pris soin de toi, j'ai fait tout mon possible pour te rendre heureux(se). Tu es la plus belle histoire d'amour qui aurait pu m'arriver. Merci de faire partie de ma vie.",
+        "J'adore te parler même quand je n'ai rien à te dire, juste pour être en contact avec toi.\nTu sais, tu comptes beaucoup pour moi, je me sens seul(e) sans ta présence.\n\nJe t'aime.",
+        "Je sais que les mots ne suffisent pas pour te faire entrer dans ma vie, mais je veux que tu saches ceci : je t'aime. Je n'ai pas de grande richesse, je ne suis pas la personne la plus importante qui existe, mais ce que j'ai, c'est un amour qui peut tout changer... si seulement tu l'acceptes. Je veux prendre soin de toi, je veux te rendre heureux(se).",
+        "Cela fait plusieurs nuits que je ne trouve pas le sommeil, cherchant les mots justes pour te faire comprendre à quel point je t'aime.",
+        "Tu es magnifique, tu brilles comme les étoiles, tu es la lumière dans mes ténèbres. Tu m'as fait croire que ton amour est le plus beau cadeau que je pouvais recevoir. Nous sommes destinés à être ensemble. Merci, mon Dieu, pour cet ange que tu as mis sur mon chemin.",
+        "J'aime tout de toi, ton sourire, ton regard, ton aura. Comment ne pas t'aimer, dis-moi ? Toi qui fais danser mon cœur à chaque pas.\nTu es tout ce que j'ai toujours espéré, mon rêve, mon âme, ma réalité.\nTu es l'étoile qui guide mes nuits.\n\nJe t'aime.",
+        "La première fois que je t'ai vu(e), j'étais si timide que je n'osais pas croiser ton regard. Tu étais d'une beauté envoûtante... Je redoutais ce moment, car au fond de moi, je savais : si nos yeux se rencontraient, mon cœur t'appartiendrait à jamais.",
+        "Je ne fais pas tout juste, mais je fais de mon mieux.\nEt s'il le faut, je tomberai mille fois amoureux de toi.\nCar c'est toi que je veux, personne d'autre.\n\nJe t'aime.",
+        "Je sais que rien n'est facile, que nous allons vivre des obstacles, des épreuves, des doutes.\nMais je te promets que je me battrai de toutes mes forces pour te garder, te protéger et te soutenir.\n\nJe ne laisserai rien ni personne nous séparer, car tu es mon âme sœur, ma moitié.",
+        "Depuis que tu es entrée dans ma vie, tout a changé. Ton sourire éclaire mes journées, ta voix apaise mon cœur, et ton amour me donne des ailes. Avec toi, chaque instant devient magique. Je t'aime infiniment, ma reine.",
+        "Même si les mots me manquent parfois, mon regard te dira tout, crois-moi.\nCar tu es mon rêve, ma vérité, l'écho de mon âme, ma destinée.\n\nJe t'aime.",
+        "Tu sais très bien que je t'aime, et tu sais aussi que je ne veux pas te perdre.\nJe veux te rappeler que mon amour pour toi est réciproque, parce que je ne veux pas que tu doutes de moi, même une seule seconde.\nMon amour pour toi est sincère et réel..."
+      ],
+      "Résilience": [
+        "Tomber ne te définit pas ; c'est la manière dont tu te relèves qui écrit ton histoire.",
+        "Certaines tempêtes ne viennent pas pour détruire ta vie, mais pour nettoyer ton chemin.",
+        "Tu es plus fort que les jours qui t'ont donné envie d'abandonner."
+      ],
+      "Solitude": [
+        "La solitude n'est pas toujours un vide : parfois, c'est l'espace dont l'âme a besoin pour respirer.",
+        "Mieux vaut être seul en paix que mal entouré dans le bruit.",
+        "Apprendre à aimer sa propre compagnie est la plus belle des libertés."
+      ],
+      "Absence": [
+        "Je veux te voir une dernière fois,\nMais une dernière fois ne suffirait pas.\nTu me manques.\nAu plus profond de moi, tout ce que je désire,\nC'est te voir chaque jour dans mes bras,\nEt chaque nuit, dormir à tes côtés.\nTon absence laisse un vide,\nUn manque que personne ne peut combler.",
+        "Je pense à toi le matin, le soir, à chaque seconde. Tu me manques... mais je ne t'en veux pas. Parce que t'aimer, c'est aussi apprendre à attendre, en silence, avec le cœur.",
+        "J'attends ce moment où nous serons dans la même pièce et où je t'embrasserai pour te souhaiter bonne nuit.",
+        "Si un jour tu ne prends plus de mes nouvelles, je veux que tu prennes soin de toi, et que tu réalises tout ce dont tu me parlais, même si ce n'est pas avec moi. Tout ce que je veux, c'est te voir heureux(se).",
+        "Chaque soir avant de m'endormir,\nje regarde tes photos,\nje regarde comme tu es belle.\nJe veux te voir devant moi,\ntu me manques."
+      ],
+      "Pardon": [
+        "Je veux juste que tu saches que je suis désolé pour la façon dont j'agis parfois, désolé si je t'ai blessé, si je t'ai déçu,\nsi je t'ai fait du mal, désolé si je ne suis pas la personne que tu voulais que je sois, mais s'il te plaît, souviens-toi que je t'aime."
+      ]
+    };
+
+    const PHOTOS = {
+      champ: "url('images/champ.jpg')",
+      phare: "url('images/phare.jpg')",
+      capuche: "url('images/capuche.jpg')",
+      ours: "url('images/ours.jpg')",
+      papillon: "url('images/papillon.jpg')",
+      rose: "url('images/rose.jpg')",
+      fleur: "url('images/fleur.jpg')"
+    };
+
+    const ambiances = {
+      "Du jour": { photo: PHOTOS.champ, accent: "#3b82f6" },
+      "Amour": { photo: PHOTOS.rose, accent: "#e11d48" },
+      "Déception": { photo: PHOTOS.ours, accent: "#64748b" },
+      "Lettres": { photo: PHOTOS.papillon, accent: "#e11d48" },
+      "Réflexions": { photo: PHOTOS.phare, accent: "#8b5cf6" },
+      "Vie": { photo: PHOTOS.champ, accent: "#10b981" },
+      "Motivation": { photo: PHOTOS.phare, accent: "#f59e0b" },
+      "Espoir": { photo: PHOTOS.papillon, accent: "#3b82f6" },
+      "Poésie": { photo: PHOTOS.fleur, accent: "#a855f7" },
+      "Résilience": { photo: PHOTOS.fleur, accent: "#f97316" },
+      "Solitude": { photo: PHOTOS.capuche, accent: "#06b6d4" },
+      "Favoris": { photo: PHOTOS.rose, accent: "#e11d48" },
+      "Absence": { photo: PHOTOS.ours, accent: "#94a3b8" },
+      "Pardon": { photo: PHOTOS.papillon, accent: "#f0abfc" }
+    };
+
+    const _vus = new Set();
+    const allQuotes = Object.entries(citations).flatMap(([cat, list]) => list.map(text => ({ cat, text }))).filter(q => { const k = q.text.replace(/\s+/g, " "); if (_vus.has(k)) return false; _vus.add(k); return true; });
+    const dayOfYear = Math.floor((new Date() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+    const jourIndex = dayOfYear % allQuotes.length;
+    const quoteOfTheDay = allQuotes[jourIndex];
+
+    const categoriesKeys = ["Du jour", ...Object.keys(citations)];
+    let categorieActive = "Du jour";
+    let indexActuel = 0;
+    let searchTerm = "";
+    let favoris = JSON.parse(localStorage.getItem("daslin_favoris") || "[]");
+
+    const elCategories = document.getElementById("categories");
+    const elBadge = document.getElementById("badge-cat");
+    const elTexte = document.getElementById("citation-texte");
+    const elCompteur = document.getElementById("compteur");
+    const elBtnFav = document.getElementById("btn-fav");
+    const elFavIcon = document.getElementById("fav-icon");
+    const elFavLabel = document.getElementById("fav-label");
+    const elWa = document.getElementById("wa");
+    const elFb = document.getElementById("fb");
+    const elToast = document.getElementById("toast");
+    const elSearch = document.getElementById("search-input");
+
+    function afficherToast(msg) {
+      elToast.textContent = msg;
+      elToast.classList.add("show");
+      clearTimeout(afficherToast._t);
+      afficherToast._t = setTimeout(() => elToast.classList.remove("show"), 2200);
+    }
+
+    function getListeActive() {
+      if (searchTerm.trim()) {
+        const norm = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/œ/g, "oe");
+        const q = norm(searchTerm.trim());
+        const found = allQuotes.filter(item => norm(item.text).includes(q) || norm(item.cat).includes(q));
+        return found.length ? found : [{ cat: "Recherche", text: "Aucune citation trouvée pour ce mot-clé." }];
+      }
+      if (categorieActive === "Du jour") return allQuotes.map((_, k) => { const q = allQuotes[(jourIndex + k) % allQuotes.length]; return { cat: k === 0 ? `Citation du jour · ${q.cat}` : q.cat, text: q.text }; });
+      if (categorieActive === "Favoris") return favoris.length ? favoris.map(t => ({ cat: "Favoris", text: t })) : [{ cat: "Favoris", text: "Aucune citation en favori pour le moment." }];
+      return citations[categorieActive].map(t => ({ cat: categorieActive, text: t }));
+    }
+
+    function appliquerAmbiance(cat) {
+      const theme = ambiances[cat] || ambiances["Du jour"];
+      document.documentElement.style.setProperty("--bg-photo", theme.photo);
+      document.documentElement.style.setProperty("--accent", theme.accent);
+    }
+
+    function renderCategories() {
+      elCategories.innerHTML = "";
+      [...categoriesKeys, "Favoris"].forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (!searchTerm.trim() && cat === categorieActive ? " active" : "");
+        btn.textContent = cat === "Favoris" ? `Favoris (${favoris.length})` : cat;
+        btn.addEventListener("click", () => {
+          searchTerm = "";
+          elSearch.value = "";
+          categorieActive = cat;
+          indexActuel = 0;
+          appliquerAmbiance(cat);
+          renderCategories();
+          afficher();
+        });
+        elCategories.appendChild(btn);
+      });
+    }
+
+    function afficher() {
+      const liste = getListeActive();
+      const item = liste[indexActuel] || liste[0];
+      elTexte.style.opacity = 0;
+
+      setTimeout(() => {
+        elBadge.textContent = item.cat;
+        elTexte.textContent = `« ${item.text} »`;
+        elCompteur.textContent = `${indexActuel + 1} / ${liste.length}`;
+
+        const estFavori = favoris.includes(item.text);
+        elBtnFav.classList.toggle("is-fav", estFavori);
+        elFavIcon.className = estFavori ? "fa-solid fa-heart" : "fa-regular fa-heart";
+        elFavLabel.textContent = estFavori ? "Enregistré" : "Favori";
+
+        const textePartage = encodeURIComponent(`« ${item.text} » — Les mots qui guérissent (@Daslin20_officiel)`);
+        elWa.href = `https://wa.me/?text=${textePartage}`;
+        elFb.href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${textePartage}`;
+
+        elTexte.style.opacity = 1;
+      }, 120);
+    }
+
+    function changer(delta) {
+      const liste = getListeActive();
+      indexActuel = (indexActuel + delta + liste.length) % liste.length;
+      afficher();
+    }
+
+    function citationHasard() {
+      const actuelle = (getListeActive()[indexActuel] || {}).text;
+      let pick;
+      do { pick = allQuotes[Math.floor(Math.random() * allQuotes.length)]; } while (allQuotes.length > 1 && pick.text === actuelle);
+      searchTerm = "";
+      elSearch.value = "";
+      categorieActive = pick.cat;
+      indexActuel = citations[pick.cat].indexOf(pick.text);
+      appliquerAmbiance(pick.cat);
+      renderCategories();
+      afficher();
+      afficherToast("Citation tirée au hasard");
+    }
+
+    function basculerFavori() {
+      const item = getListeActive()[indexActuel];
+      if (!item || item.text.startsWith("Aucune citation")) return;
+      const idx = favoris.indexOf(item.text);
+      if (idx === -1) {
+        favoris.push(item.text);
+        afficherToast("Ajouté aux favoris");
+      } else {
+        favoris.splice(idx, 1);
+        afficherToast("Retiré des favoris");
+        if (categorieActive === "Favoris") indexActuel = Math.max(0, Math.min(indexActuel, favoris.length - 1));
+      }
+      localStorage.setItem("daslin_favoris", JSON.stringify(favoris));
+      renderCategories();
+      afficher();
+    }
+
+    function copier() {
+      const item = getListeActive()[indexActuel];
+      if (!item || item.text.startsWith("Aucune citation")) return;
+      const texte = `« ${item.text} » — Daslin20_officiel`;
+      const secours = () => {
+        const t = document.createElement("textarea");
+        t.value = texte; t.style.position = "fixed"; t.style.opacity = "0";
+        document.body.appendChild(t); t.select();
+        let ok = false; try { ok = document.execCommand("copy"); } catch {}
+        t.remove();
+        afficherToast(ok ? "Citation copiée !" : "Copie impossible automatiquement.");
+      };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texte).then(() => afficherToast("Citation copiée !")).catch(secours);
+      else secours();
+    }
+
+    function telechargerImage() {
+      const item = getListeActive()[indexActuel];
+      if (!item || item.text.startsWith("Aucune citation")) return;
+
+      const catBase = item.cat.split(" · ")[0];
+      const theme = ambiances[catBase] || ambiances["Du jour"];
+      const match = theme.photo.match(/url\(['"]?([^'"]+)['"]?\)/);
+
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext("2d");
+
+      const dessiner = (img) => {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (img) {
+          const scale = Math.max(canvas.width / img.width, canvas.height / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (canvas.width - w) / 2, (canvas.height - h) / 2, w, h);
+        } else {
+          const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+          grad.addColorStop(0, "#1e293b");
+          grad.addColorStop(0.6, "#0f172a");
+          grad.addColorStop(1, "#090d16");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        ctx.fillStyle = "rgba(9, 13, 22, 0.74)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.strokeStyle = "rgba(255,255,255,0.16)";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(60, 60, canvas.width - 120, canvas.height - 120);
+
+        ctx.fillStyle = "#fda4af";
+        ctx.font = "600 30px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(item.cat.toUpperCase(), canvas.width / 2, 180);
+
+        const fontSize = item.text.length > 350 ? 36 : item.text.length > 180 ? 44 : 52;
+        const lineHeight = Math.round(fontSize * 1.42);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = `italic ${fontSize}px "Playfair Display", Georgia, serif`;
+
+        const rawParagraphs = `« ${item.text} »`.split("\n");
+        const lines = [];
+        for (const para of rawParagraphs) {
+          if (!para.trim()) {
+            lines.push("");
+            continue;
+          }
+          const words = para.split(" ");
+          let line = "";
+          for (const word of words) {
+            const test = line + word + " ";
+            if (ctx.measureText(test).width > 860 && line) {
+              lines.push(line.trim());
+              line = word + " ";
+            } else {
+              line = test;
+            }
+          }
+          lines.push(line.trim());
+        }
+
+        const totalH = lines.length * lineHeight;
+        const startY = Math.max(250, (canvas.height - totalH) / 2);
+        lines.forEach((l, i) => {
+          if (l) ctx.fillText(l, canvas.width / 2, startY + i * lineHeight);
+        });
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "500 30px sans-serif";
+        ctx.fillText("Les mots qui guérissent — Daslin20_officiel", canvas.width / 2, 1220);
+
+        let url;
+        try { url = canvas.toDataURL("image/png"); }
+        catch { if (img) return dessiner(null); afficherToast("Téléchargement impossible."); return; }
+        const link = document.createElement("a");
+        link.download = "citation-daslin.png";
+        link.href = url;
+        document.body.appendChild(link); link.click(); link.remove();
+        afficherToast("Image téléchargée !");
+      };
+
+      const lancer = (img) => (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => dessiner(img));
+      if (!match) return lancer(null);
+      const img = new Image();
+      img.onload = () => lancer(img);
+      img.onerror = () => lancer(null);
+      img.src = match[1];
+    }
+
+    document.getElementById("btn-prev").addEventListener("click", () => changer(-1));
+    document.getElementById("btn-next").addEventListener("click", () => changer(1));
+    document.getElementById("btn-random").addEventListener("click", citationHasard);
+    elBtnFav.addEventListener("click", basculerFavori);
+    document.getElementById("btn-copy").addEventListener("click", copier);
+    document.getElementById("btn-download").addEventListener("click", telechargerImage);
+
+    elSearch.addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      indexActuel = 0;
+      renderCategories();
+      afficher();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      // Ne rien faire quand on écrit dans un champ, ni avec Ctrl+C
+      if (e.target.closest("input, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "ArrowLeft") changer(-1);
+      if (e.key === "ArrowRight") changer(1);
+      if (e.key.toLowerCase() === "c") copier();
+    });
+
+    appliquerAmbiance(categorieActive);
+    renderCategories();
+    afficher();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      increment,
+      addDoc,
+      query,
+      orderBy,
+      limit,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDjitSjtAhOtVwPocgVOYeZnT-EztRjTFU",
+      authDomain: "daslin-citations.firebaseapp.com",
+      projectId: "daslin-citations",
+      storageBucket: "daslin-citations.firebasestorage.app",
+      messagingSenderId: "279946650280",
+      appId: "1:279946650280:web:f6075e489665667320d89d",
+      measurementId: "G-HG3QZGS1GT"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const likeCountEl = document.getElementById("firebase-like-count");
+    const likeBtn = document.getElementById("btn-firebase-like");
+    const form = document.getElementById("encouragement-form");
+    const listeEl = document.getElementById("encouragements-liste");
+    const citationEl = document.getElementById("citation-texte");
+
+    function getCitationKey() {
+      const texte = citationEl?.textContent || "default";
+      let hash = 0;
+      for (let i = 0; i < texte.length; i++) {
+        hash = ((hash << 5) - hash) + texte.charCodeAt(i);
+        hash |= 0;
+      }
+      return `q_${Math.abs(hash)}`;
+    }
+
+    let unsubLike = null;
+    function ecouterLikes() {
+      if (unsubLike) unsubLike();
+      const ref = doc(db, "likes", getCitationKey());
+      unsubLike = onSnapshot(ref, (snap) => {
+        likeCountEl.textContent = snap.exists() ? (snap.data().count || 0) : 0;
+      }, () => { likeCountEl.textContent = "0"; });
+    }
+
+    likeBtn?.addEventListener("click", async () => {
+      const key = getCitationKey();
+      const votedKey = `fb_liked_${key}`;
+      if (localStorage.getItem(votedKey)) {
+        if (typeof afficherToast === "function") afficherToast("Vous avez déjà aimé cette citation.");
+        return;
+      }
+      const ref = doc(db, "likes", key);
+      likeBtn.disabled = true;
+      try { await setDoc(ref, { count: increment(1) }, { merge: true }); }
+      catch { afficherToast("Connexion impossible. Réessayez."); likeBtn.disabled = false; return; }
+      likeBtn.disabled = false;
+      localStorage.setItem(votedKey, "1");
+      likeBtn.classList.add("aime");
+      if (typeof afficherToast === "function") afficherToast("Merci pour votre J'aime !");
+    });
+
+    form?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const auteur = (document.getElementById("enc-auteur").value || "Anonyme").trim().slice(0, 40);
+      const message = document.getElementById("enc-message").value.trim().slice(0, 350);
+      const citation = (citationEl?.textContent || "").slice(0, 160);
+      if (!message) return;
+
+      const btnPub = form.querySelector('button[type="submit"]');
+      btnPub.disabled = true;
+      try { await addDoc(collection(db, "encouragements"), {
+        auteur,
+        message,
+        citation,
+        createdAt: serverTimestamp()
+      }); } catch { afficherToast("Envoi impossible. Réessayez."); btnPub.disabled = false; return; }
+      btnPub.disabled = false;
+      document.getElementById("enc-message").value = "";
+      if (typeof afficherToast === "function") afficherToast("Commentaire publié !");
+    });
+
+    let tous = [];
+    function afficherComms() {
+      const c = (citationEl?.textContent || "").slice(0, 160);
+      const liste = tous.filter(d => d.citation === c);
+      document.getElementById("nb-comm").textContent = liste.length;
+      likeBtn.classList.toggle("aime", !!localStorage.getItem(`fb_liked_${getCitationKey()}`));
+      listeEl.replaceChildren(...liste.map(d => {
+        const ligne = document.createElement("div"), rond = document.createElement("span"),
+              texte = document.createElement("div"), nom = document.createElement("strong");
+        ligne.className = "comm";
+        rond.textContent = (d.auteur || "A").charAt(0).toUpperCase();
+        nom.textContent = (d.auteur || "Anonyme") + " ";
+        texte.append(nom, d.message || "");
+        ligne.append(rond, texte);
+        return ligne;
+      }));
+      if (!liste.length) listeEl.textContent = "Soyez le premier à commenter.";
+    }
+    onSnapshot(query(collection(db, "encouragements"), orderBy("createdAt", "desc"), limit(300)), snap => {
+      tous = snap.docs.map(d => d.data());
+      afficherComms();
+    }, () => { listeEl.textContent = "Commentaires indisponibles pour le moment."; });
+    document.getElementById("btn-comm").addEventListener("click", e => {
+      const zone = document.getElementById("zone-comm");
+      zone.hidden = !zone.hidden;
+      e.currentTarget.setAttribute("aria-expanded", String(!zone.hidden));
+    });
+    likeBtn.addEventListener("click", () => setTimeout(afficherComms, 600));
+
+    if (citationEl) {
+      let _obsT; const obs = new MutationObserver(() => { clearTimeout(_obsT); _obsT = setTimeout(() => { ecouterLikes(); afficherComms(); }, 50); });
+      obs.observe(citationEl, { childList: true, characterData: true, subtree: true });
+    }
+    ecouterLikes();
+  </script>
+<div id="accueil" role="dialog" aria-label="Bienvenue" hidden>
+  <h2>Bienvenue</h2>
+  <div>Des mots pour les cœurs qui aiment et qui souffrent.</div>
+  <button type="button" class="pilule" style="color:#fff;border-color:#fff">Entrer</button>
+</div>
+<script>
+  const accueil = document.getElementById("accueil");
+  let vu = false;
+  try { vu = sessionStorage.getItem("bienvenue"); } catch {}
+  if (!vu) {
+    accueil.style.backgroundImage = "linear-gradient(#0008,#000b), " + PHOTOS.champ;
+    accueil.hidden = false;
+  }
+  const fermerAccueil = () => {
+    accueil.hidden = true;
+    try { sessionStorage.setItem("bienvenue", "1"); } catch {}
+  };
+  accueil.querySelector("button").onclick = fermerAccueil;
+  if (!accueil.hidden) accueil.querySelector("button").focus();
+  document.addEventListener("keydown", e => { if (!accueil.hidden && (e.key === "Escape" || e.key === "Enter")) { e.preventDefault(); fermerAccueil(); } }, true);
+  document.getElementById("btn-partager").onclick = async () => {
+    const lien = "https://daslindieu5-rgb.github.io/Citations/";
+    try {
+      if (navigator.share) await navigator.share({ title: "Les mots qui guérissent", url: lien });
+      else { await navigator.clipboard.writeText(lien); afficherToast("Lien copié !"); }
+    } catch (err) { if (err && err.name !== "AbortError") afficherToast("Partage impossible."); }
+  };
+</script>
+<script>
+  (function(){
+    // Plus de changement automatique toutes les 10 s : la vidéo ne se charge qu'au clic (page plus légère).
+    const videos=["kW7BbzPgUhQ","I3w4x_OjBpo","Lg5buM5Fpm4","x0X0On991M4","gzfv1dVj2TU"];
+    let i=0;
+    const cadre=document.getElementById("video-cadre");
+    const compteur=document.getElementById("video-compteur");
+    function miniature(n){
+      i=(n+videos.length)%videos.length;
+      compteur.textContent=(i+1)+" / "+videos.length;
+      const b=document.createElement("button");
+      b.type="button"; b.className="video-miniature"; b.setAttribute("aria-label","Lire la vidéo");
+      b.style.backgroundImage="url(https://i.ytimg.com/vi/"+videos[i]+"/hqdefault.jpg)";
+      b.innerHTML='<span><i class="fa-solid fa-play"></i></span>';
+      b.onclick=()=>{
+        const f=document.createElement("iframe");
+        f.src="https://www.youtube-nocookie.com/embed/"+videos[i]+"?autoplay=1&playsinline=1&rel=0";
+        f.title="Vidéo"; f.allow="autoplay; encrypted-media; picture-in-picture"; f.allowFullscreen=true;
+        cadre.replaceChildren(f);
+      };
+      cadre.replaceChildren(b);
+    }
+    document.getElementById("video-prec").onclick=()=>miniature(i-1);
+    document.getElementById("video-suiv").onclick=()=>miniature(i+1);
+    miniature(0);
+  })();
+</script>
+</body>
+</html>
