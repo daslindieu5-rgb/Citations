@@ -990,14 +990,15 @@
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
     import {
       getFirestore,
       collection,
       doc,
       setDoc,
-      increment,
       addDoc,
       query,
+      where,
       orderBy,
       limit,
       onSnapshot,
@@ -1005,7 +1006,7 @@
     } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyDjitSjtAhOtVwPocgVOYeZnT-EztRjTFU",
+      apiKey: "AIzaSyDjitSjtAhOtVwPocgVOYeZnT-EztjRTFU",
       authDomain: "daslin-citations.firebaseapp.com",
       projectId: "daslin-citations",
       storageBucket: "daslin-citations.firebasestorage.app",
@@ -1015,6 +1016,7 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
     const db = getFirestore(app);
 
     const likeCountEl = document.getElementById("firebase-like-count");
@@ -1022,6 +1024,13 @@
     const form = document.getElementById("encouragement-form");
     const listeEl = document.getElementById("encouragements-liste");
     const citationEl = document.getElementById("citation-texte");
+
+    // Chaque visiteur reçoit un UID Firebase anonyme, conservé par Firebase sur son appareil.
+    const authReady = signInAnonymously(auth).catch((error) => {
+      console.error("Authentification anonyme impossible :", error);
+      afficherToast("Connexion indisponible. Rechargez la page.");
+      throw error;
+    });
 
     function getCitationKey() {
       const texte = citationEl?.textContent || "default";
@@ -1034,57 +1043,75 @@
     }
 
     let unsubLike = null;
+    let currentLikeQuery = null;
     function ecouterLikes() {
+      const key = getCitationKey();
       if (unsubLike) unsubLike();
-      const ref = doc(db, "likes", getCitationKey());
-      unsubLike = onSnapshot(ref, (snap) => {
-        likeCountEl.textContent = snap.exists() ? (snap.data().count || 0) : 0;
+      currentLikeQuery = key;
+      const likesQuery = query(collection(db, "likes"), where("citationKey", "==", key));
+      unsubLike = onSnapshot(likesQuery, (snap) => {
+        if (currentLikeQuery === key) likeCountEl.textContent = snap.size;
       }, () => { likeCountEl.textContent = "0"; });
     }
 
     likeBtn?.addEventListener("click", async () => {
       const key = getCitationKey();
-      const votedKey = `fb_liked_${key}`;
-      if (localStorage.getItem(votedKey)) {
-        if (typeof afficherToast === "function") afficherToast("Vous avez déjà aimé cette citation.");
-        return;
-      }
-      const ref = doc(db, "likes", key);
       likeBtn.disabled = true;
-      try { await setDoc(ref, { count: increment(1) }, { merge: true }); }
-      catch { afficherToast("Connexion impossible. Réessayez."); likeBtn.disabled = false; return; }
-      likeBtn.disabled = false;
-      localStorage.setItem(votedKey, "1");
-      likeBtn.classList.add("aime");
-      if (typeof afficherToast === "function") afficherToast("Merci pour votre J'aime !");
+      try {
+        const user = (await authReady).user;
+        const likeRef = doc(db, "likes", `${key}_${user.uid}`);
+        await setDoc(likeRef, {
+          citationKey: key,
+          userId: user.uid,
+          createdAt: serverTimestamp()
+        });
+        likeBtn.classList.add("aime");
+        if (typeof afficherToast === "function") afficherToast("Merci pour votre J'aime !");
+      } catch (error) {
+        if (error?.code === "permission-denied" || error?.code === "firestore/already-exists") {
+          afficherToast("Vous avez déjà aimé cette citation.");
+        } else {
+          console.error("Erreur J'aime :", error);
+          afficherToast("Connexion impossible. Réessayez.");
+        }
+      } finally {
+        likeBtn.disabled = false;
+      }
     });
 
     form?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const auteur = (document.getElementById("enc-auteur").value || "Anonyme").trim().slice(0, 40);
+      const auteur = (document.getElementById("enc-auteur").value || "Anonyme").trim().slice(0, 40) || "Anonyme";
       const message = document.getElementById("enc-message").value.trim().slice(0, 350);
-      const citation = (citationEl?.textContent || "").slice(0, 160);
+      const citation = (citationEl?.textContent || "").trim().slice(0, 160);
       if (!message) return;
 
       const btnPub = form.querySelector('button[type="submit"]');
       btnPub.disabled = true;
-      try { await addDoc(collection(db, "encouragements"), {
-        auteur,
-        message,
-        citation,
-        createdAt: serverTimestamp()
-      }); } catch { afficherToast("Envoi impossible. Réessayez."); btnPub.disabled = false; return; }
-      btnPub.disabled = false;
-      document.getElementById("enc-message").value = "";
-      if (typeof afficherToast === "function") afficherToast("Commentaire publié !");
+      try {
+        const user = (await authReady).user;
+        await addDoc(collection(db, "encouragements"), {
+          auteur,
+          message,
+          citation,
+          userId: user.uid,
+          createdAt: serverTimestamp()
+        });
+        document.getElementById("enc-message").value = "";
+        if (typeof afficherToast === "function") afficherToast("Commentaire publié !");
+      } catch (error) {
+        console.error("Erreur commentaire :", error);
+        afficherToast("Envoi impossible. Vérifiez la connexion et les règles Firebase.");
+      } finally {
+        btnPub.disabled = false;
+      }
     });
 
     let tous = [];
     function afficherComms() {
-      const c = (citationEl?.textContent || "").slice(0, 160);
+      const c = (citationEl?.textContent || "").trim().slice(0, 160);
       const liste = tous.filter(d => d.citation === c);
       document.getElementById("nb-comm").textContent = liste.length;
-      likeBtn.classList.toggle("aime", !!localStorage.getItem(`fb_liked_${getCitationKey()}`));
       listeEl.replaceChildren(...liste.map(d => {
         const ligne = document.createElement("div"), rond = document.createElement("span"),
               texte = document.createElement("div"), nom = document.createElement("strong");
@@ -1097,19 +1124,27 @@
       }));
       if (!liste.length) listeEl.textContent = "Soyez le premier à commenter.";
     }
+
     onSnapshot(query(collection(db, "encouragements"), orderBy("createdAt", "desc"), limit(300)), snap => {
       tous = snap.docs.map(d => d.data());
       afficherComms();
-    }, () => { listeEl.textContent = "Commentaires indisponibles pour le moment."; });
+    }, error => {
+      console.error("Lecture commentaires impossible :", error);
+      listeEl.textContent = "Commentaires indisponibles pour le moment.";
+    });
+
     document.getElementById("btn-comm").addEventListener("click", e => {
       const zone = document.getElementById("zone-comm");
       zone.hidden = !zone.hidden;
       e.currentTarget.setAttribute("aria-expanded", String(!zone.hidden));
     });
-    likeBtn.addEventListener("click", () => setTimeout(afficherComms, 600));
 
     if (citationEl) {
-      let _obsT; const obs = new MutationObserver(() => { clearTimeout(_obsT); _obsT = setTimeout(() => { ecouterLikes(); afficherComms(); }, 50); });
+      let _obsT;
+      const obs = new MutationObserver(() => {
+        clearTimeout(_obsT);
+        _obsT = setTimeout(() => { ecouterLikes(); afficherComms(); }, 50);
+      });
       obs.observe(citationEl, { childList: true, characterData: true, subtree: true });
     }
     ecouterLikes();
